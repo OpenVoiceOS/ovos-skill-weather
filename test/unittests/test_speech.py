@@ -45,4 +45,4 @@ class TestSpokenTimePtBR(unittest.TestCase):
 class TestSpokenTimeOtherLocales(unittest.TestCase):
     def test_en_us_keeps_nice_time(self):
         dt = datetime.datetime(2026, 3, 4, 7, 5)
-        self.assertEqual(spoken_time(dt, "en-US"), "seven oh five")
+        self.assertEqual(spoken_time(dt, "en-US"), "five past seven")

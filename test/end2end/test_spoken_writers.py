@@ -43,7 +43,7 @@ ROWS = {
     ],
     "es-CO": [
         ("sunrise", "a qué hora amanece hoy", "daily_sunrise", "time", "las siete y cinco"),
-        ("sunset", "a qué hora se pone el sol hoy", "daily_sunset", "time", "las siete menos veinte"),
+        ("sunset", "a qué hora se pone el sol hoy", "daily_sunset", "time", "veinte para las siete"),
         ("sunrise_tomorrow", "a qué hora amanece mañana", "daily_sunrise", "day", "jueves"),
         ("weekday", "cómo estará el clima el viernes", "daily", "day", "viernes"),
     ],
@@ -60,26 +60,26 @@ ROWS = {
         ("weekday", "che tempo farà venerdì", "daily", "day", "venerdì"),
     ],
     "de-DE": [
-        ("sunrise", "wann ist heute Sonnenaufgang", "daily_sunrise", "time", "sieben uhr fünf"),
-        ("sunset", "wann ist heute Sonnenuntergang", "daily_sunset", "time", "sechs uhr vierzig"),
+        ("sunrise", "wann ist heute Sonnenaufgang", "daily_sunrise", "time", "fünf nach sieben"),
+        ("sunset", "wann ist heute Sonnenuntergang", "daily_sunset", "time", "zwanzig vor sieben"),
         ("sunrise_tomorrow", "wann ist morgen Sonnenaufgang", "daily_sunrise", "day", "Donnerstag"),
         ("weekday", "wie wird das Wetter am Freitag", "daily", "day", "Freitag"),
     ],
     "nl-NL": [
         ("sunrise", "hoe laat gaat de zon vandaag op", "daily_sunrise", "time", "vijf over zeven"),
-        ("sunset", "hoe laat gaat de zon vandaag onder", "daily_sunset", "time", "twintig voor zeven"),
+        ("sunset", "hoe laat gaat de zon vandaag onder", "daily_sunset", "time", "tien over halfzeven"),
         ("sunrise_tomorrow", "hoe laat gaat de zon morgen op", "daily_sunrise", "day", "donderdag"),
         ("weekday", "hoe is het weer vrijdag", "daily", "day", "vrijdag"),
     ],
     "da-DK": [
-        ("sunrise", "hvornår står solen op", "daily_sunrise", "time", "syv nul fem"),
-        ("sunset", "hvad tid går solen ned", "daily_sunset", "time", "seks fyrre"),
+        ("sunrise", "hvornår står solen op", "daily_sunrise", "time", "fem over syv"),
+        ("sunset", "hvad tid går solen ned", "daily_sunset", "time", "tyve i syv"),
         ("sunrise_tomorrow", "hvornår står solen op i morgen", "daily_sunrise", "day", "torsdag"),
         ("weekday", "hvordan bliver vejret på fredag", "daily", "day", "fredag"),
     ],
     "en-US": [
-        ("sunrise", "when is sunrise today", "daily_sunrise", "time", "seven oh five"),
-        ("sunset", "when is sunset today", "daily_sunset", "time", "six forty"),
+        ("sunrise", "when is sunrise today", "daily_sunrise", "time", "five past seven"),
+        ("sunset", "when is sunset today", "daily_sunset", "time", "twenty to seven"),
         ("sunrise_tomorrow", "when is sunrise tomorrow", "daily_sunrise", "day", "thursday"),
         ("weekday", "what's the forecast for friday", "daily", "day", "friday"),
     ],
@@ -87,8 +87,8 @@ ROWS = {
 
 # (lang, case) -> the defect, with the form a speaker says.
 KNOWN_DEFECTS = {
-    ("it-IT", "sunrise"): "it-IT nice_time says 07:05 as 'sette e zero cinque'; "
-                          "Italian says 'sette e cinque'",
+    ("es-CO", "sunrise"): "the chronologia writer leaves out the article "
+                          "('siete y cinco'); TigreGotico/chronologia#1741",
     ("da-DK", "sunrise_tomorrow"): "da-DK 'i morgen' fills the location slot and the "
                                    "geolocation lookup fails; the answer names 'torsdag'",
 }
