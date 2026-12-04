@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.9a4](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.9a4) (2026-12-04)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.9a3...1.5.9a4)
+
+**Merged pull requests:**
+
+- test: pin spoken times from the chronologia writers [\#360](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/360) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.9a3](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.9a3) (2026-11-27)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.9a2...1.5.9a3)
@@ -376,10 +384,6 @@
 ## [1.2.0a2](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.2.0a2) (2026-09-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.2.0a1...1.2.0a2)
-
-**Merged pull requests:**
-
-- refactor: unify weather\_condition across all locales via lang-agnostic voc\_match [\#239](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/239) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [1.2.0a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.2.0a1) (2026-09-04)
 
