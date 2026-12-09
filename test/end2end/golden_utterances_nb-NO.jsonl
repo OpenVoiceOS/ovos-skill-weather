@@ -1,0 +1,61 @@
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Har meteorologene sendt ut noen farevarsler for helgen?", "lang": "nb-NO", "intent_label": "weather", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Kan du si meg hvordan været blir i London fredag kveld?", "lang": "nb-NO", "intent_label": "weather", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Er det fint vær å gå ut i?", "lang": "nb-NO", "intent_label": "weather", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Vet du hvor mange grader det er ute?", "lang": "nb-NO", "intent_label": "temperature", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hvor mange grader viser termometeret akkurat nå?", "lang": "nb-NO", "intent_label": "temperature", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Jeg vil gjerne vite hvor mange grader termometeret viser", "lang": "nb-NO", "intent_label": "temperature", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Kommer det til å bli kaldt i London?", "lang": "nb-NO", "intent_label": "temperature", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Vet du om det er kaldt i London akkurat nå?", "lang": "nb-NO", "intent_label": "temperature", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Tror du det blir kaldt i Paris?", "lang": "nb-NO", "intent_label": "temperature", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Blåser det så mye at jeg må binde fast hagemøblene?", "lang": "nb-NO", "intent_label": "is_wind", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Blåser det så mye i London at man må sikre ting ute?", "lang": "nb-NO", "intent_label": "is_wind", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Er det sendt ut et farevarsel om kraftig vind?", "lang": "nb-NO", "intent_label": "is_wind", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Ser været mørkt og trist ut akkurat nå?", "lang": "nb-NO", "intent_label": "weather_condition", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Ser været i London mørkt og trist ut?", "lang": "nb-NO", "intent_label": "weather_condition", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Ser himmelen helt grå og trist ut der ute?", "lang": "nb-NO", "intent_label": "weather_condition", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Kan du si meg når regnet kommer?", "lang": "nb-NO", "intent_label": "next_rain", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Når begynner det å regne?", "lang": "nb-NO", "intent_label": "next_rain", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Vet du når regnet kommer til London?", "lang": "nb-NO", "intent_label": "next_rain", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hvor tørr eller fuktig er lufta ute?", "lang": "nb-NO", "intent_label": "humidity", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hvor tørr eller fuktig er lufta i London?", "lang": "nb-NO", "intent_label": "humidity", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Vet du om lufta blir mest tørr eller fuktig i dag?", "lang": "nb-NO", "intent_label": "humidity", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hva tid om morgenen blir det lyst og dagen gryr?", "lang": "nb-NO", "intent_label": "sunrise", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hva tid om morgenen gryr dagen i London?", "lang": "nb-NO", "intent_label": "sunrise", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hva tid gryr dagen i dag?", "lang": "nb-NO", "intent_label": "sunrise", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hva tid om kvelden kommer skumringen?", "lang": "nb-NO", "intent_label": "sunset", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Når kommer skumringen i London?", "lang": "nb-NO", "intent_label": "sunset", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Når er det skumring i dag?", "lang": "nb-NO", "intent_label": "sunset", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hvordan er været i dag?", "lang": "nb-NO", "intent_label": "weather", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hva er værmeldingen for i morgen?", "lang": "nb-NO", "intent_label": "weather", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hvordan blir været i helgen?", "lang": "nb-NO", "intent_label": "weather", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hvordan blir været i ettermiddag i Bergen?", "lang": "nb-NO", "intent_label": "weather", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Gi meg værmeldingen for Oslo", "lang": "nb-NO", "intent_label": "weather", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hvordan er været ute?", "lang": "nb-NO", "intent_label": "weather", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hvordan blir været på fredag?", "lang": "nb-NO", "intent_label": "weather", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hva er værmeldingen for denne uka?", "lang": "nb-NO", "intent_label": "weather", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hvordan blir været i morgen tidlig i Trondheim?", "lang": "nb-NO", "intent_label": "weather", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hvor varmt er det ute?", "lang": "nb-NO", "intent_label": "temperature", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hvor mange grader blir det i morgen?", "lang": "nb-NO", "intent_label": "temperature", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hva blir dagens høyeste temperatur?", "lang": "nb-NO", "intent_label": "temperature", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hvor kaldt blir det i natt?", "lang": "nb-NO", "intent_label": "temperature", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Blir det varmt i morgen i Stavanger?", "lang": "nb-NO", "intent_label": "temperature", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hvor varmt er det akkurat nå i Tromsø?", "lang": "nb-NO", "intent_label": "temperature", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Kommer det til å regne i dag?", "lang": "nb-NO", "intent_label": "weather_condition", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Kommer det snø i morgen i Bergen?", "lang": "nb-NO", "intent_label": "weather_condition", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Blir det tåke i morgen tidlig?", "lang": "nb-NO", "intent_label": "weather_condition", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Bør jeg ta med paraply i dag?", "lang": "nb-NO", "intent_label": "weather_condition", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Skinner sola på lørdag?", "lang": "nb-NO", "intent_label": "weather_condition", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Blir himmelen klar i natt?", "lang": "nb-NO", "intent_label": "weather_condition", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Kommer det torden i ettermiddag?", "lang": "nb-NO", "intent_label": "weather_condition", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Regner det i Oslo akkurat nå?", "lang": "nb-NO", "intent_label": "weather_condition", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Trenger jeg regnjakke i morgen?", "lang": "nb-NO", "intent_label": "weather_condition", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Blir det mye vind i morgen?", "lang": "nb-NO", "intent_label": "is_wind", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Blåser det mye ute i dag?", "lang": "nb-NO", "intent_label": "is_wind", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Når begynner det å regne igjen?", "lang": "nb-NO", "intent_label": "next_rain", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Når kommer det neste regnet i Trondheim?", "lang": "nb-NO", "intent_label": "next_rain", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Hva er luftfuktigheten i dag?", "lang": "nb-NO", "intent_label": "humidity", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Er lufta veldig fuktig i Oslo?", "lang": "nb-NO", "intent_label": "humidity", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Når står sola opp i morgen?", "lang": "nb-NO", "intent_label": "sunrise", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Når er soloppgangen i Bergen?", "lang": "nb-NO", "intent_label": "sunrise", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Når er solnedgangen i dag?", "lang": "nb-NO", "intent_label": "sunset", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-weather.openvoiceos", "utterance": "Når går sola ned i morgen i Tromsø?", "lang": "nb-NO", "intent_label": "sunset", "needs_manual": true, "machine_generated": true}
