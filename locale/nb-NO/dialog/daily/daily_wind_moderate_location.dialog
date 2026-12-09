@@ -1,0 +1,3 @@
+Du kan vente en vind på rundt {speed} {speed_unit} fra {direction} i {location} {day}
+Værmeldingen for {day} sier at {location} får moderat vind fra {direction} på {speed} {speed_unit}
+Vinden blir moderat i {location} {day}, rundt {speed} {speed_unit} fra {direction}

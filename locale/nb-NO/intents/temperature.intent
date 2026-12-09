@@ -1,0 +1,81 @@
+hvor (varmt|kaldt) er det
+hvor (varmt|kaldt) er det i {location}
+hvor (varmt|kaldt) blir det
+hvor (varmt|kaldt) blir det i {location}
+hvor (varmt|kaldt) blir det (i dag|i morgen|i kveld|i natt|senere)
+hvor (varmt|kaldt) blir det (i dag|i morgen|i kveld|i natt|senere) i {location}
+hvor (varmt|kaldt) blir det (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)
+hvor (varmt|kaldt) blir det (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) i {location}
+hva er temperaturen
+hva er temperaturen i {location}
+hva er temperaturen nå
+hva er temperaturen nå i {location}
+hva er temperaturen ute
+hva er temperaturen ute i {location}
+hva er temperaturen (i dag|i morgen|i kveld|i natt|senere)
+hva er temperaturen (i dag|i morgen|i kveld|i natt|senere) i {location}
+hva er temperaturen (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)
+hva er temperaturen (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) i {location}
+hva er temperaturen (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) (morgen|kveld|natt)
+hva er temperaturen (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) (morgen|kveld|natt) i {location}
+hva er temperaturen klokka (1|2|3|4|5|6|7|8|9|10|11|12) i morgen
+hva er temperaturen klokka (1|2|3|4|5|6|7|8|9|10|11|12) i morgen i {location}
+hva er den (høyeste|laveste) temperaturen
+hva er den (høyeste|laveste) temperaturen i {location}
+hva er den (høyeste|laveste) temperaturen (i dag|i morgen|i kveld|i natt|senere)
+hva er den (høyeste|laveste) temperaturen (i dag|i morgen|i kveld|i natt|senere) i {location}
+hva er den (høyeste|laveste) temperaturen (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)
+hva er den (høyeste|laveste) temperaturen (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) i {location}
+hva er makstemperaturen
+hva er makstemperaturen i {location}
+hva er minimumstemperaturen
+hva er minimumstemperaturen i {location}
+hvor mange grader er det
+hvor mange grader er det i {location}
+hvor mange grader er det ute
+hvor mange grader er det ute i {location}
+er det (kaldt|varmt|lunt|kjølig) ute
+er det (kaldt|varmt|lunt|kjølig) ute i {location}
+blir det (kaldt|varmt|kjølig) (i dag|i morgen|i kveld|i natt|senere)
+blir det (kaldt|varmt|kjølig) (i dag|i morgen|i kveld|i natt|senere) i {location}
+blir det (kaldt|varmt) (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)
+blir det (kaldt|varmt) (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) i {location}
+blir det (kaldt|varmt)
+blir det (kaldt|varmt) i {location}
+blir det frost
+blir det frost i {location}
+blir det frost (i dag|i morgen|i kveld|i natt|senere)
+blir det frost (i dag|i morgen|i kveld|i natt|senere) i {location}
+blir det frost (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)
+blir det frost (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) i {location}
+må jeg regne med frost
+må jeg regne med frost i {location}
+blir det kuldegrader (i dag|i morgen|i kveld|i natt|senere)
+blir det kuldegrader (i dag|i morgen|i kveld|i natt|senere) i {location}
+trenger jeg (jakke|frakk)
+trenger jeg (jakke|frakk) i {location}
+trenger jeg (jakke|frakk) i dag
+trenger jeg (jakke|frakk) i dag i {location}
+bør jeg ta på meg jakke
+bør jeg ta på meg jakke i {location}
+må jeg ha solkrem
+må jeg ha solkrem i {location}
+blir det hetebølge
+blir det hetebølge i {location}
+hva er temperaturen i (celsius|fahrenheit)
+hva er temperaturen i (celsius|fahrenheit) i {location}
+hva er det kaldeste det blir
+hva er det kaldeste det blir i {location}
+hva er det varmeste det blir
+hva er det varmeste det blir i {location}
+hvor varmt eller kaldt er det
+hvor varmt eller kaldt er det i {location}
+fortell meg temperaturen nå
+fortell meg temperaturen nå i {location}
+temperaturmelding for i kveld
+temperaturmelding for i kveld i {location}
+temperaturmelding for i morgen tidlig
+temperaturmelding for i morgen tidlig i {location}
+hvor varmt blir det på {day} i {location}
+blir det kaldt på {day} i {location}
+blir det varmt på {day}
