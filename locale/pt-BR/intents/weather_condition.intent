@@ -222,3 +222,22 @@ tem neblina [em {location}]
 preciso de guarda-chuva
 vai fazer sol hoje [em {location}]
 o céu está cinzento [em {location}]
+vai (chover|nevar) na (quarta|quinta|segunda|sexta|terça)
+vai (chover|nevar) no (domingo|sábado)
+vai haver tempestade amanhã
+vai nevar amanhã em {location}
+vai (chover|nevar) depois de amanhã
+vai haver tempestade na (quarta|quinta|segunda|sexta|terça)
+vai haver tempestade no (domingo|sábado)
+vai (chover|nevar) na (quarta|quinta|segunda|sexta|terça) em {location}
+vai (chover|nevar) no (domingo|sábado) em {location}
+vai haver tempestade amanhã em {location}
+vai haver tempestade depois de amanhã
+vai nevar amanhã
+vai (chover|nevar) depois de amanhã em {location}
+vai haver tempestade na (quarta|quinta|segunda|sexta|terça) em {location}
+vai haver tempestade no (domingo|sábado) em {location}
+vai haver tempestade depois de amanhã em {location}
+# unvouched: machine draft, no Brazilian Portuguese speaker has read the lines below
+vai fazer sol amanhã [em {location}]
+vai fazer sol no domingo [em {location}]

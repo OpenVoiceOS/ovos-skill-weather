@@ -26,14 +26,7 @@ _booted = {}
 # Known routing gaps, keyed by (lang, utterance), each with its issue number.
 # A strict xfail asserts directly, because TALLY skips a misrouted row.
 KNOWN_GAPS = {
-    ("pt-BR", "Vai nevar amanhã em Gramado?"): 348,
-    ("pt-BR", "Vai fazer sol no sábado?"): 348,
-    ("es-CO", "¿Llevo sombrilla hoy?"): 350,
     ("es-CO", "¿Va a hacer sol el sábado?"): 350,
-    ("fr-FR", "Quelle sera la minimale cette nuit ?"): 351,
-    ("nl-NL", "Komt er vanmiddag onweer?"): 352,
-    ("nl-NL", "Wanneer valt de volgende bui in Utrecht?"): 352,
-    ("da-DK", "Skinner solen på lørdag?"): 353,
 }
 
 

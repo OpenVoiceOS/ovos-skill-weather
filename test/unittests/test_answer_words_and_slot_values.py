@@ -22,10 +22,10 @@ def _voc_match(lang, voc, utterance):
 
 
 @pytest.mark.parametrize("lang, voc, utterance", [
-    pytest.param("es-CO", "weather_condition_intent/rain_report.voc", "Llevo sombrilla hoy", marks=pytest.mark.xfail(strict=True, reason="ovos-skill-weather#350")),
-    pytest.param("da-DK", "weather_condition_intent/clear_report.voc", "Skinner solen på lørdag", marks=pytest.mark.xfail(strict=True, reason="ovos-skill-weather#353")),
-    pytest.param("fr-FR", "temperature/low.voc", "Quelle sera la minimale cette nuit", marks=pytest.mark.xfail(strict=True, reason="ovos-skill-weather#351")),
-    pytest.param("fr-FR", "temperature/high.voc", "quelle sera la température maximale demain", marks=pytest.mark.xfail(strict=True, reason="ovos-skill-weather#351")),
+    ("es-CO", "weather_condition_intent/rain_report.voc", "Llevo sombrilla hoy"),
+    ("da-DK", "weather_condition_intent/clear_report.voc", "Skinner solen på lørdag"),
+    ("fr-FR", "temperature/low.voc", "Quelle sera la minimale cette nuit"),
+    ("fr-FR", "temperature/high.voc", "quelle sera la température maximale demain"),
 ])
 def test_the_answer_vocabulary_has_the_word(lang, voc, utterance):
     assert _voc_match(lang, voc, utterance)
@@ -47,18 +47,17 @@ def _location(lang, intent, utterance):
 
 
 @pytest.mark.parametrize("intent, utterance, location", [
-    pytest.param("sunrise", "hvornår står solen op i morgen", None, marks=pytest.mark.xfail(strict=True, reason="ovos-skill-weather#333")),
-    pytest.param("sunset", "hvornår går solen ned i dag", None, marks=pytest.mark.xfail(strict=True, reason="ovos-skill-weather#333")),
-    pytest.param("sunset", "hvornår går solen ned i aften", None, marks=pytest.mark.xfail(strict=True, reason="ovos-skill-weather#333")),
+    ("sunrise", "hvornår står solen op i morgen", None),
+    ("sunset", "hvornår går solen ned i dag", None),
+    ("sunset", "hvornår går solen ned i aften", None),
     ("sunrise", "hvornår står solen op i odense", "odense"),
-    pytest.param("sunrise", "hvornår står solen op i morgen i odense", "odense", marks=pytest.mark.xfail(strict=True, reason="ovos-skill-weather#333")),
-    pytest.param("sunset", "hvornår går solen ned i morgen i aalborg", "aalborg", marks=pytest.mark.xfail(strict=True, reason="ovos-skill-weather#333")),
+    ("sunrise", "hvornår står solen op i morgen i odense", "odense"),
+    ("sunset", "hvornår går solen ned i morgen i aalborg", "aalborg"),
 ])
 def test_a_danish_time_is_not_a_location(intent, utterance, location):
     assert _location("da-DK", intent, utterance) == location
 
 
-@pytest.mark.xfail(strict=True, reason="ovos-skill-weather#363")
 def test_the_danish_overnight_low_is_not_a_price():
     lines = read_resource_file(LOCALE / "da-DK" / "intents" / "temperature.intent")
     assert [line for line in lines if re.search(r"\bpris\b", line)] == []

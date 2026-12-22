@@ -1,5 +1,3 @@
-vai (chover|nevar) na (quarta|quinta|segunda|sexta|terça)
-vai (chover|nevar) no (domingo|sábado)
 como (está|parece) o tempo
 está (agradável|bom|claro) lá fora
 algum (alerta|aviso) para amanhã
@@ -7,7 +5,6 @@ clima (durante|para) a semana
 vai estar (agradável|frio|quente) amanhã
 previsão horária para (amanhã|domingo|quarta|quinta|segunda|sexta|sábado|terça)
 como está lá fora
-vai haver tempestade amanhã
 mostre-me a previsão semanal
 o clima da semana
 algum (alerta|aviso) para a (quarta|quinta|segunda|sexta|terça)
@@ -16,8 +13,6 @@ como (estará|está) o tempo (amanhã|domingo|quarta|quinta|segunda|sexta|sábad
 vai estar (agradável|frio|quente) na (quarta|quinta|segunda|sexta|terça)
 vai estar (agradável|frio|quente) no (domingo|sábado)
 previsão para (amanhã|domingo|quarta|quinta|segunda|sexta|sábado|terça) à (meia-noite|noite)
-vai nevar amanhã em {location}
-vai (chover|nevar) depois de amanhã
 previsão para (amanhã|domingo|quarta|quinta|segunda|sexta|sábado|terça) ao meio-dia
 clima nos próximos (2|3|4|5|6|7) dias
 como está o tempo (agora|atualmente)
@@ -25,8 +20,6 @@ a previsão na próxima (quarta|quinta|segunda|sexta|terça)
 a previsão na próximo (domingo|sábado)
 o tempo na próxima (quarta|quinta|segunda|sexta|terça)
 o tempo na próximo (domingo|sábado)
-vai haver tempestade na (quarta|quinta|segunda|sexta|terça)
-vai haver tempestade no (domingo|sábado)
 condições climáticas atuais em {location}
 diga-me a previsão do tempo
 o que devo esperar amanhã
@@ -34,8 +27,6 @@ previsão para fim de semana
 previsão para sábado e domingo
 vai chover sábado e domingo
 previsão semanal para o clima
-vai (chover|nevar) na (quarta|quinta|segunda|sexta|terça) em {location}
-vai (chover|nevar) no (domingo|sábado) em {location}
 a previsão às (1|10|11|12|2|3|4|5|6|7|8|9) da (manhã|tarde)
 o tempo às (1|10|11|12|2|3|4|5|6|7|8|9) da (manhã|tarde)
 como (está|parece) o tempo em {location}
@@ -54,8 +45,6 @@ o que devo esperar no (domingo|sábado)
 qual é a previsão para (amanhã|domingo|quarta|quinta|segunda|sexta|sábado|terça)
 qual é a previsão do tempo
 você pode me dizer o clima
-vai haver tempestade amanhã em {location}
-vai haver tempestade depois de amanhã
 diga-me previsão para sábado e domingo
 vai chover este fim de semana
 vai fazer sol sábado e domingo
@@ -64,7 +53,6 @@ diga-me a previsão para esta semana
 mostre-me a previsão de 7 dias
 mostre-me a previsão semanal em {location}
 o clima da semana em {location}
-vai nevar amanhã
 condições climáticas atuais
 previsão para (amanhã|domingo|quarta|quinta|segunda|sexta|sábado|terça) às (1|10|11|12|2|3|4|5|6|7|8|9) da (manhã|tarde)
 algum (alerta|aviso) para a (quarta|quinta|segunda|sexta|terça) em {location}
@@ -75,7 +63,6 @@ vai estar (agradável|frio|quente) no (domingo|sábado) em {location}
 previsão para (amanhã|domingo|quarta|quinta|segunda|sexta|sábado|terça) à (meia-noite|noite) em {location}
 (Atualização|Previsão) do clima para sábado e domingo
 como (estará|está) o tempo depois de amanhã
-vai (chover|nevar) depois de amanhã em {location}
 algum (alerta|aviso) para o fim de semana
 previsão para (amanhã|domingo|quarta|quinta|segunda|sexta|sábado|terça) ao meio-dia em {location}
 clima nos próximos (2|3|4|5|6|7) dias em {location}
@@ -83,8 +70,6 @@ a previsão na próxima (quarta|quinta|segunda|sexta|terça) em {location}
 a previsão na próximo (domingo|sábado) em {location}
 o tempo na próxima (quarta|quinta|segunda|sexta|terça) em {location}
 o tempo na próximo (domingo|sábado) em {location}
-vai haver tempestade na (quarta|quinta|segunda|sexta|terça) em {location}
-vai haver tempestade no (domingo|sábado) em {location}
 como está o tempo (amanhã|domingo|quarta|quinta|segunda|sexta|sábado|terça) ao meio-dia
 como está o tempo (amanhã|domingo|quarta|quinta|segunda|sexta|sábado|terça) de manhã
 como está o tempo (amanhã|domingo|quarta|quinta|segunda|sexta|sábado|terça) à tarde
@@ -180,7 +165,6 @@ me dê a atualização do tempo mais recente
 qual é a previsão do tempo em {location}
 qual é a previsão de temperatura para amanhã
 qual é a previsão para depois de amanhã
-vai haver tempestade depois de amanhã em {location}
 Qual é a previsão para fim de semana
 Qual é a previsão para sábado e domingo
 diga-me o tempo fim de semana em {location}

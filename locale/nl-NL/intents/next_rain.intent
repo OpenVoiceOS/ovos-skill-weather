@@ -12,3 +12,6 @@ hoe lang duurt het tot het regent [in {location}]
 wanneer begint het te regenen [in {location}]
 hoe laat gaat het regenen [in {location}]
 wanneer krijgen we (weer|nog) regen [in {location}]
+# unvouched: machine draft, no Dutch speaker has read the lines below
+wanneer is de volgende bui [in {location}]
+wanneer komt de volgende bui [in {location}]

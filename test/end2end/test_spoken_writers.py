@@ -89,8 +89,6 @@ ROWS = {
 KNOWN_DEFECTS = {
     ("es-CO", "sunrise"): "the chronologia writer leaves out the article "
                           "('siete y cinco'); TigreGotico/chronologia#1741",
-    ("da-DK", "sunrise_tomorrow"): "da-DK 'i morgen' fills the location slot and the "
-                                   "geolocation lookup fails; the answer names 'torsdag'",
 }
 
 

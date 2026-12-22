@@ -255,3 +255,8 @@ regent het [in {location}]
 wordt het (bewolkt|zonnig|mistig) [in {location}]
 gaat het sneeuwen [in {location}]
 heb ik een paraplu nodig
+gaat het (onweren|regenen|sneeuwen) op [(dinsdag|donderdag|maandag|overmorgen|vrijdag|woensdag|zaterdag|zondag)]
+gaat het (onweren|regenen|sneeuwen) op [(dinsdag|donderdag|maandag|overmorgen|vrijdag|woensdag|zaterdag|zondag)] in {location}
+gaat het onweren [in {location}]
+wordt het onweer (vandaag|morgen|dinsdag) [in {location}]
+komt er onweer [in {location}]

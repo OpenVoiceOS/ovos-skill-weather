@@ -45,7 +45,7 @@ Hvad er temperaturen klokken (1|10|11|12|2|3|4|5|6|7|8|9) (eftermiddag|formiddag
 Hvad er den (højeste|maksimale|laveste) temperatur i {location} (næste|på) i morgen
 Hvad er den (højeste|maksimale) temperatur i {location} denne i morgen
 Har jeg brug for en (frakke|jakke) i dag i {location}
-Hvad er den laveste pris natten over for i (morgen|nat)
+Hvad er den laveste temperatur i nat
 hvor varmt eller koldt er det på {location} lige nu
 Hvad er den laveste temperatur i {location} dette i morgen
 hvad er det koldeste, det bliver i dag på {location}
@@ -78,14 +78,13 @@ Hvad er den (højeste|maksimale|laveste) temperatur i {location} (næste|på) (f
 Hvad er den (højeste|maksimale) temperatur i {location} denne (fredag|lørdag|mandag|onsdag|søndag|tirsdag|torsdag)
 vil det være under frysepunktet i (morgen|nat) i {location}
 Hvad er den nuværende temperatur i {location} i (Celsius|Fahrenheit)
-Hvad er den laveste pris natten over for (fredag|lørdag|mandag|onsdag|søndag|tirsdag|torsdag)
 Hvad er den laveste temperatur i {location} dette (fredag|lørdag|mandag|onsdag|søndag|tirsdag|torsdag)
 forventes det at blive brændende varmt i morgen eftermiddag
 bliver det (koldt|varmt)
 aktuel temperaturopdatering
-Hvad er den laveste pris natten over for (fredag|lørdag|mandag|onsdag|søndag|tirsdag|torsdag) i {location}
+Hvad er den laveste temperatur (fredag|lørdag|mandag|onsdag|søndag|tirsdag|torsdag) nat i {location}
 forventes det at blive brændende varmt i morgen eftermiddag i {location}
-Hvad er den laveste pris natten over for i (morgen|nat) i {location}
+Hvad er den laveste temperatur i (morgen nat|nat) i {location}
 minimumstemperaturprognose
 hvor mange grader er der [i {location}]
 hvad bliver den (højeste|laveste) temperatur [i {location}]
