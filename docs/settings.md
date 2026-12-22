@@ -7,7 +7,7 @@ verify: (p=$(grep -o '^| `[a-z]*` | use the' docs/settings.md | cut -d'`' -f2); 
 see: openmeteo.md
 -->
 
-The skill uses the unit system of the session. A `unit` slot in the intent match can change it for one answer.
+The skill uses the unit system of the session. A unit word in the question can change it for one answer.
 
 ## The unit system
 
@@ -18,7 +18,7 @@ The skill uses the unit system of the session. A `unit` slot in the intent match
 | `metric` | celsius | meter per second | millimeter |
 | `imperial` | fahrenheit | miles per hour | inch |
 
-When the intent match has a `unit` slot, a "fahrenheit" word in the slot selects `imperial` for that answer. A "celsius" word in the slot has no effect, because no locale has a `celsius.voc` file (issue [#342](https://github.com/OpenVoiceOS/ovos-skill-weather/issues/342)). The `fahrenheit.voc` file in `locale/<lang>/vocabulary/unit` holds the words. In en-US, only the `weather.intent` lines that end in `in {unit}` have the slot.
+A "fahrenheit" word in the question selects `imperial` for that answer. The skill reads it from the whole utterance, because only some templates bind the unit to a `unit` slot. A "celsius" word has no effect, because no locale has a `celsius.voc` file (issue [#342](https://github.com/OpenVoiceOS/ovos-skill-weather/issues/342)). The `fahrenheit.voc` file in `locale/<lang>/vocabulary/unit` holds the words.
 
 ## The units setting
 

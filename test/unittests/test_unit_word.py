@@ -27,7 +27,6 @@ def _unit(skill, utterance, **slots):
     return skill._get_intent_data(message).config.temperature_unit
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-weather#340")
 def test_a_unit_word_outside_a_slot_selects_the_unit(skill):
     assert _unit(skill, "what is the temperature right now in fahrenheit") == "fahrenheit"
 

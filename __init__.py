@@ -735,7 +735,6 @@ class WeatherSkill(OVOSSkill):
         except ValueError:
             self.speak_dialog("cant_get_forecast")
         else:
-            unit = message.data.get("unit")
             _dt = intent_data.intent_datetime
             
             if _dt != intent_data.location_datetime:  # ie current
@@ -746,9 +745,10 @@ class WeatherSkill(OVOSSkill):
             elif self.voc_match(intent_data.utterance, "later"):
                 intent_data.timeframe = HOURLY
                     
-            if unit and self.voc_match(unit, "fahrenheit"):
+            # few templates bind the unit to a slot, so read it from the utterance
+            if self.voc_match(intent_data.utterance, "fahrenheit"):
                 intent_data.config.settings["units"] = "imperial"
-            elif unit and self.voc_match(unit, "celsius"):
+            elif self.voc_match(intent_data.utterance, "celsius"):
                 intent_data.config.settings["units"] = "metric"
 
         return intent_data
