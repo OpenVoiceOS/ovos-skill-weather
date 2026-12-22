@@ -1,1 +1,1 @@
-Die Vorhersage für heute ist ein Hoch von {high_temperature} und ein Tief von {low_temperature}.
+{day}: ein Hoch von {high_temperature} und ein Tief von {low_temperature}.
