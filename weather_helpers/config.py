@@ -68,6 +68,11 @@ class WeatherConfig:
         return self.core_config["location"]["city"]["state"]["name"]
 
     @property
+    def use_24hour(self) -> bool:
+        """Whether the session reads the time on the 24-hour clock."""
+        return self.core_config.get("time_format") == "full"
+
+    @property
     def scale(self) -> str:
         skill_setting = self.settings.get("units", "default")
         core_setting = self.core_config["system_unit"]

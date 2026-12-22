@@ -182,7 +182,6 @@ def test_spoken_slot(minicroft_factory, lang, case, utterance, dialog, slot, exp
     assert value == expected
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-weather#335")
 @pytest.mark.timeout(600)
 def test_a_24_hour_session_hears_the_24_hour_clock(minicroft_factory):
     speaks = _spoken(minicroft_factory("pt-PT"), "pt-PT", "a que horas se põe o sol hoje",

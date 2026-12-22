@@ -38,7 +38,6 @@ CASES = [
 ]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-weather#335")
 @pytest.mark.parametrize("builder, build", CASES)
 def test_the_24_hour_format_speaks_the_24_hour_clock(builder, build):
     assert _spoken(builder, build, "full") == "dezoito e quarenta"
