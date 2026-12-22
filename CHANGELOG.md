@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.5.9a6](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.9a6) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.9a5...1.5.9a6)
+
+**Merged pull requests:**
+
+- translate\(sv-SE\): extend weather and wind intents, vocab and dialogs [\#367](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/367) ([andlo](https://github.com/andlo))
+- feat: Norwegian Bokmål \(nb-NO\), machine translated [\#366](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/366) ([andlo](https://github.com/andlo))
+- translate\(da-DK\): extend cloudy and fog vocab [\#365](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/365) ([andlo](https://github.com/andlo))
+
 ## [1.5.9a5](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.9a5) (2026-12-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.9a4...1.5.9a5)
@@ -372,17 +382,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.2.0a3...1.2.0a4)
 
-**Merged pull requests:**
-
-- Collapse expanded intent files into alternation templates [\#245](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/245) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [1.2.0a3](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.2.0a3) (2026-09-07)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.2.0a2...1.2.0a3)
-
-**Merged pull requests:**
-
-- refactor: fold the weather intent inventory to one label per request [\#243](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/243) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [1.2.0a2](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.2.0a2) (2026-09-05)
 
