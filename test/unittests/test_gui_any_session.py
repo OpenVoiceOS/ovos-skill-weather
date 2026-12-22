@@ -24,17 +24,15 @@ SKILL_ID = "test.weather"
 HELPERS = "ovos_skill_weather.weather_helpers"
 NOW = datetime.datetime(2026, 3, 4, 14, 35, tzinfo=datetime.timezone.utc)
 
-XFAIL = pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-weather#368")
-
 CURRENT = ("weather", "what is the weather like")
 ONE_DAY = ("weather", "how is the weather tomorrow")
 # (intent, utterance, page, lang)
 REQUESTS = [
     pytest.param("sunrise", "when is the sunrise", "SunriseSunset", "en-US", id="sunrise"),
     pytest.param("sunset", "when is the sunset", "SunriseSunset", "en-US", id="sunset"),
-    pytest.param(*CURRENT, "CurrentWeather", "en-US", id="current", marks=XFAIL),
+    pytest.param(*CURRENT, "CurrentWeather", "en-US", id="current"),
     pytest.param("weather", "what is the weather later", "HourlyForecast", "en-US", id="hourly"),
-    pytest.param(*ONE_DAY, "SingleDay", "en-US", id="one_day", marks=XFAIL),
+    pytest.param(*ONE_DAY, "SingleDay", "en-US", id="one_day"),
     pytest.param("weather", "what is the 3 day forecast", "DailyForecast", "en-US", id="multi_day"),
     pytest.param("weather", "what is the weekend forecast", "DailyForecast", "en-US", id="weekend"),
     # no English phrase asks for several days without a count
@@ -165,7 +163,6 @@ def test_local_device_without_gui_gets_no_one_day_page(weather):
     assert weather.sleeps == []
 
 
-@XFAIL
 def test_satellite_stop_leaves_the_local_screen(weather):
     weather.emit(f"{SKILL_ID}.stop", "satellite")
     assert weather.closing == [("gui.clear.namespace", "satellite")]

@@ -377,14 +377,15 @@ class WeatherSkill(OVOSSkill):
             dialog = CurrentDialog(intent_data, weather.current)
             dialog.build_humidity_dialog()
             self._speak_weather(dialog)
-            if self.gui.connected:
-                sleep(7)
-                self._display_hourly_forecast(weather.hourly, intent_data.display_location)
-                sleep(7)
-                four_day_forecast = weather.daily[1:5]
-                self._display_multi_day_forecast(four_day_forecast, intent_data)
-            else:
-                sleep(5)
+            if SessionManager.get().session_id == "default":
+                if self.gui.connected:
+                    sleep(7)
+                    self._display_hourly_forecast(weather.hourly, intent_data.display_location)
+                    sleep(7)
+                    four_day_forecast = weather.daily[1:5]
+                    self._display_multi_day_forecast(four_day_forecast, intent_data)
+                else:
+                    sleep(5)
             # reset mk1 faceplate
             self.enclosure.eyes_blink("b")
             self.enclosure.mouth_reset()
@@ -414,10 +415,11 @@ class WeatherSkill(OVOSSkill):
         self.gui.show_page("CurrentWeather", override_idle=20)
         
         # display in mk1
-        self.enclosure.deactivate_mouth_events()
-        self.enclosure.weather_display(
-            weather.current.condition.code, weather.current.temperature
-        )
+        if SessionManager.get().session_id == "default":
+            self.enclosure.deactivate_mouth_events()
+            self.enclosure.weather_display(
+                weather.current.condition.code, weather.current.temperature
+            )
 
     def _report_hourly_weather(self, intent_data: WeatherIntent):
         """Handles requests for a one hour forecast.
@@ -483,7 +485,8 @@ class WeatherSkill(OVOSSkill):
         if weather is not None:
             forecast = weather.get_forecast_for_date(intent_data)
             dialogs = self._build_forecast_dialogs([forecast], intent_data)
-            if self.gui.connected:
+            # gui.connected tells about this device, not about a satellite
+            if SessionManager.get().session_id != "default" or self.gui.connected:
                 self._display_one_day(forecast, intent_data)
             for dialog in dialogs:
                 self._speak_weather(dialog, wait=True)
@@ -505,15 +508,16 @@ class WeatherSkill(OVOSSkill):
         self.gui["humidity"] = forecast.humidity
         self.gui.show_page("SingleDay")
         # and display in the mk1 faceplate
-        self.enclosure.deactivate_mouth_events()
-        self.enclosure.weather_display(
-            forecast.condition.code,
-            (forecast.temperature_high + forecast.temperature_low) / 2
-        )
-        sleep(5)
-        self.enclosure.eyes_blink("b")
-        self.enclosure.mouth_reset()
-        self.enclosure.activate_mouth_events()
+        if SessionManager.get().session_id == "default":
+            self.enclosure.deactivate_mouth_events()
+            self.enclosure.weather_display(
+                forecast.condition.code,
+                (forecast.temperature_high + forecast.temperature_low) / 2
+            )
+            sleep(5)
+            self.enclosure.eyes_blink("b")
+            self.enclosure.mouth_reset()
+            self.enclosure.activate_mouth_events()
 
     def _report_multi_day_forecast(self, message: Message, days: int):
         """Handles all requests for multiple day forecasts.
@@ -894,4 +898,9 @@ class WeatherSkill(OVOSSkill):
 
     def stop(self):
         # called during global stop only
-        self.gui.release()
+        if SessionManager.get().session_id == "default":
+            self.gui.release()
+        else:
+            # release() also emits mycroft.gui.screen.close with no session,
+            # which closes the page of the "default" session
+            self.gui.clear()
