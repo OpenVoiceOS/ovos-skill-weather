@@ -1,0 +1,32 @@
+{
+  "skill_id": "ovos-skill-weather.openvoiceos",
+  "source": "https://github.com/OpenVoiceOS/ovos-skill-weather",
+  "name": "Vær",
+  "description": "Få værforhold, værmeldinger, ventet nedbør og mye mer! Du kan også spørre om andre byer rundt om i verden. Aktuelle forhold og værmeldinger kommer fra OpenMeteo",
+  "examples": [
+    "Er lufta tørr eller fuktig",
+    "Blir det kaldt i Oslo?",
+    "Må jeg sikre ting ute på grunn av vinden",
+    "fortell meg når det kommer til å regne",
+    "når står sola opp",
+    "når går sola ned",
+    "hvor varmt er det",
+    "er det noen farevarsler i helgen",
+    "Er det grått ute",
+    "Trenger jeg en luftfukter i dag",
+    "Trenger jeg jakke i Bergen?",
+    "blåser det i dag",
+    "når er neste nedbør",
+    "blir det frost på lørdag",
+    "hvordan blir været i morgen i Tromsø",
+    "er det meldt tåke i natt i Oslo"
+  ],
+  "tags": [
+    "vær",
+    "værmelding",
+    "regn",
+    "fuktighet",
+    "snø",
+    "temperatur"
+  ]
+}
