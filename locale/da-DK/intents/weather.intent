@@ -181,8 +181,8 @@ Fortæl mig vejret i {location}
 Giv mig vejrudsigten for {location}
 Vejret i {location}
 Vejrudsigt for {location}
-hvad er vejret i {unit}
-hvad er vejret i {unit} i {location}
+hvad er vejret i (celsius|fahrenheit)
+hvad er vejret i (celsius|fahrenheit) i {location}
 hvordan bliver vejret (i morgen|i weekenden|i denne uge) [i {location}]
 giv mig vejrudsigten [for {location}]
 hvad siger vejrudsigten [for {location}]

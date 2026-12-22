@@ -489,8 +489,8 @@ Quin oratge farà a {location}?
 Dona'm la previsió del temps a {location}
 Previsió del temps a {location}
 Temps a {location}
-quin temps fa en {unit}
-quin temps fa en {unit} a {location}
+quin temps fa en (celsius|fahrenheit)
+quin temps fa en (celsius|fahrenheit) a {location}
 quin temps farà (demà|aquest cap de setmana|els propers dies) [a {location}]
 com està el temps [a {location}]
 dona'm la previsió del temps [per a {location}]

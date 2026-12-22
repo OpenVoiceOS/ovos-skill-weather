@@ -1,5 +1,5 @@
-(what is|what's) the (weather|forecast) [like] in {unit}
-(what is|what's) the weather forecast [for today|for tomorrow] in {unit}
+(what is|what's) the (weather|forecast) [like] in (celsius|fahrenheit)
+(what is|what's) the weather forecast [for today|for tomorrow] in (celsius|fahrenheit)
 (what is|what's) (tomorrow's|today's) (forecast|weather|weather forecast) [in {location}]
 (give me|show me) the (forecast|weather forecast) [in {location}]
 forecast [in {location}]
@@ -71,3 +71,6 @@ how's the weather looking (today|tomorrow|this week) [in {location}]
 are there any weather (alerts|warnings) [for {location}]
 what's the forecast for (the next two days|the next three days|saturday and sunday) [in {location}]
 any weather (alerts|warnings) for (tomorrow|friday|the day after tomorrow) [in {location}]
+(what is|what's|how is|how's) the weather in {location} (today|tomorrow|on (monday|tuesday|wednesday|thursday|friday|saturday|sunday))
+(what is|what's) the forecast in {location} [today|tomorrow|on (monday|tuesday|wednesday|thursday|friday|saturday|sunday)]
+what is the (weather|forecast) in {location} [today|tomorrow] in (celsius|fahrenheit)

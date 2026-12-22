@@ -422,8 +422,8 @@ Quin temps farà a {location}?
 Dona-me la prevision del temps a {location}
 Prevision del temps a {location}
 Temps a {location}
-Quin temps fa en {unit}?
-Quina temperatura fa en {unit}?
+Quin temps fa en (celsius|fahrenheit)?
+Quina temperatura fa en (celsius|fahrenheit)?
 quin temps farà (deman|aquesta setmana) [a {location}]
 dona-me la previsión del temps [a {location}]
 cossí es lo temps [a {location}]

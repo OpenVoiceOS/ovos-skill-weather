@@ -140,8 +140,8 @@ Vertel me het weer in {location}
 Geef me het weerbericht voor {location}
 Weer in {location}
 Weerbericht voor {location}
-hoe is het weer in {unit}
-hoe is het weer in {unit} in {location}
+hoe is het weer in (celsius|fahrenheit)
+hoe is het weer in (celsius|fahrenheit) in {location}
 wat voor weer wordt het (morgen|dit weekend|deze week) [in {location}]
 geef me de weersverwachting [voor {location}]
 hoe is het weer [in {location}]

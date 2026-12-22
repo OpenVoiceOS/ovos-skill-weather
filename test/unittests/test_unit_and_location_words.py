@@ -26,7 +26,6 @@ def _slots(intent, utterance):
         transformer.matchers["en-US"][match_type].match(utterance), "en-US", match_type)
 
 
-@pytest.mark.xfail(strict=True, reason="ovos-skill-weather#340")
 @pytest.mark.parametrize("intent, utterance, slots", [
     ("weather", "what is the weather in london", {"location": "london"}),
     ("weather", "what's the weather in london on friday", {"location": "london"}),
@@ -42,7 +41,6 @@ def test_each_slot_holds_only_its_value(intent, utterance, slots):
     assert _slots(intent, utterance) == slots
 
 
-@pytest.mark.xfail(strict=True, reason="ovos-skill-weather#340")
 @pytest.mark.parametrize("lang", LANGS)
 def test_no_template_has_a_free_unit_slot(lang):
     lines = [line for path in (LOCALE / lang / "intents").glob("*.intent")
@@ -50,7 +48,6 @@ def test_no_template_has_a_free_unit_slot(lang):
     assert [line for line in lines if "{unit}" in line] == []
 
 
-@pytest.mark.xfail(strict=True, reason="ovos-skill-weather#342")
 @pytest.mark.parametrize("lang", LANGS)
 def test_each_unit_word_selects_one_unit(lang):
     unit = LOCALE / lang / "vocabulary" / "unit"
