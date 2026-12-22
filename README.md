@@ -34,6 +34,7 @@ The skill selects one of three sentences for this answer. The forecast fills `<t
 | [Phrases for each intent](docs/usage.md) | example phrases and the intent that each one starts |
 | [How the skill speaks the day](docs/days.md) | today, the weekday, and the letter case |
 | [Units and settings](docs/settings.md) | metric or imperial, the units setting, a unit in the phrase |
+| [Screens and sessions](docs/gui.md) | the GUI page of each request, and which screen shows it |
 | [The Open-Meteo source](docs/openmeteo.md) | the request, the cache and the errors |
 | [Run the tests](docs/testing.md) | unit tests, end-to-end tests with the frozen clock, the phrase check |
 

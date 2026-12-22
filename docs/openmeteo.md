@@ -48,4 +48,4 @@ When an hourly request asks for more hours than the report holds, the skill says
 The skill needs the network. Its runtime requirements tell OVOS to load it only when the internet is available.
 
 ---
-[← Prev](settings.md) · [Home](index.md) · [Next →](testing.md)
+[← Prev](gui.md) · [Home](index.md) · [Next →](testing.md)
