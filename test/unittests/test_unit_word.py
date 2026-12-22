@@ -1,0 +1,40 @@
+"""A temperature unit said in the question selects the unit of the answer.
+
+Only some templates bind the unit to a ``unit`` slot. temperature.intent
+holds "[in celsius|in fahrenheit]" as plain text, so the word is read from
+the utterance.
+"""
+import pytest
+from ovos_bus_client.message import Message
+from ovos_bus_client.session import Session
+from ovos_utils.fakebus import FakeBus
+
+from ovos_skill_weather import WeatherSkill
+
+
+@pytest.fixture(scope="module")
+def skill():
+    skill = WeatherSkill()
+    skill._startup(FakeBus(), "ovos-skill-weather.openvoiceos")
+    yield skill
+    skill.shutdown()
+
+
+def _unit(skill, utterance, **slots):
+    session = Session("unit-word", system_unit="metric")
+    session.lang = "en-US"
+    message = Message("test", {"utterance": utterance, **slots}, {"session": session.serialize()})
+    return skill._get_intent_data(message).config.temperature_unit
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-weather#340")
+def test_a_unit_word_outside_a_slot_selects_the_unit(skill):
+    assert _unit(skill, "what is the temperature right now in fahrenheit") == "fahrenheit"
+
+
+def test_a_unit_word_in_the_slot_selects_the_unit(skill):
+    assert _unit(skill, "what is the weather in fahrenheit", unit="fahrenheit") == "fahrenheit"
+
+
+def test_a_question_with_no_unit_word_keeps_the_unit_of_the_session(skill):
+    assert _unit(skill, "what is the temperature") == "celsius"
