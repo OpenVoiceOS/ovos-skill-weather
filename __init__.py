@@ -702,8 +702,7 @@ class WeatherSkill(OVOSSkill):
             condition: weather condition requested by the user
         """
         dialog = get_dialog_for_timeframe(intent_data, weather)
-        intent_match = self.voc_match(weather.condition.category.lower(), condition)
-        dialog.build_condition_dialog(intent_match)
+        dialog.build_condition_dialog(weather.condition.category == condition)
         return dialog
 
     def _report_wind(self, message: Message):
