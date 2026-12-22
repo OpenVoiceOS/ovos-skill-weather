@@ -32,7 +32,6 @@ AFTERNOON = datetime.datetime(2026, 3, 4, 14, 35, tzinfo=LISBON)
 NIGHT = datetime.datetime(2026, 3, 4, 22, 0, tzinfo=LISBON)
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-weather#331")
 @pytest.mark.parametrize("event, now, location, expected", [
     ("sunrise", AFTERNOON, None, "current_sunrise_past_local"),
     ("sunrise", AFTERNOON, "porto", "current_sunrise_past_location"),
