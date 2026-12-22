@@ -10,8 +10,7 @@ SETTINGS = Path(__file__).resolve().parents[2] / "settingsmeta.json"
 
 
 @pytest.mark.parametrize("value, unit", [
-    pytest.param("fahrenheit", "fahrenheit", marks=pytest.mark.xfail(
-        strict=True, raises=AssertionError, reason="ovos-skill-weather#339")),
+    ("fahrenheit", "fahrenheit"),
     ("celsius", "celsius"),
     # the unit systems of the session
     ("imperial", "fahrenheit"),
