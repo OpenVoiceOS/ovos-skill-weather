@@ -1,4 +1,4 @@
-"""Pin the spoken day name of the daily forecast and sunrise dialogs.
+"""Pin the spoken day name of the daily forecast, sunrise and sunset dialogs.
 
 Each row sends one utterance through the m2v pipeline with the clock frozen
 at Wednesday 2026-03-04 14:35 Europe/Lisbon and Open-Meteo stubbed with a
@@ -25,7 +25,7 @@ HELPERS = "ovos_skill_weather.weather_helpers"
 # (case, utterance, dialog, slot, expected)
 ROWS = {
     "pt-PT": [
-        ("sunrise_today", "a que horas nasce o sol hoje", "daily_sunrise", "day", "hoje"),
+        ("sunset_today", "a que horas se põe o sol hoje", "daily_sunset", "day", "hoje"),
         ("sunrise_tomorrow", "a que horas nasce o sol amanhã", "daily_sunrise", "day", "quinta-feira"),
         ("weekday", "como vai estar o tempo na sexta-feira", "daily", "day", "sexta-feira"),
     ],
@@ -54,7 +54,7 @@ ROWS = {
         ("weekday", "hvordan bliver vejret på fredag", "daily", "day", "fredag"),
     ],
     "en-US": [
-        ("sunrise_today", "when is sunrise today", "daily_sunrise", "day", "today"),
+        ("sunset_today", "when is sunset today", "daily_sunset", "day", "today"),
         ("sunrise_tomorrow", "when is sunrise tomorrow", "daily_sunrise", "day", "thursday"),
         ("weekday", "what's the forecast for friday", "daily", "day", "friday"),
     ],
