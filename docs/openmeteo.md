@@ -3,7 +3,7 @@
 covers: the Open-Meteo request, the cache, the forecast range and the error answers
 source: weather_helpers/openmeteo.py, __init__.py (_get_weather, _handle_api_error)
 generated: no
-verify: (p=$(grep -o 'keeps each result for [0-9]* minutes' docs/openmeteo.md | grep -o '[0-9]*'); c=$(( $(grep -o 'timed_lru_cache(seconds=[0-9 *]*' weather_helpers/openmeteo.py | cut -d= -f2) / 60 )); [ "$p" = "$c" ] || { echo "cache: page $p min, code $c min"; exit 1; }; p=$(grep -o 'https://api.open-meteo.com/v1/forecast' docs/openmeteo.md | head -1); grep -q "\"$p\"" weather_helpers/openmeteo.py || { echo "url: $p not in code"; exit 1; }; echo OK)
+verify: python docs/check_examples.py
 see: settings.md
 -->
 
@@ -29,7 +29,7 @@ Open-Meteo sends hourly data from 00:00 local time. The skill removes the hours 
 
 ## The cache
 
-`get_report` keeps each result for 15 minutes (`timed_lru_cache`). A second request with the same configuration in that time does not call Open-Meteo.
+`get_report` has a `timed_lru_cache` of 15 minutes, but the cache key is a new object for each question. Each question sends a request to Open-Meteo ([#392](https://github.com/OpenVoiceOS/ovos-skill-weather/issues/392)).
 
 ## Forecast range
 
@@ -40,8 +40,8 @@ When an hourly request asks for more hours than the report holds, the skill says
 | Problem | Answer |
 | :--- | :--- |
 | any HTTP error status, 401 included | a line from `cant_get_forecast.dialog` |
-| any other exception | a line from `cant_get_forecast.dialog` |
-| the city is not found | a line from `location_not_found.dialog` |
+| any other exception from the request | a line from `cant_get_forecast.dialog` |
+| the city is not found | "An error occurred while processing a request in Weather Skill" |
 
 `get_report` does not call `raise_for_status`. An error response goes to the report parser, which fails, so the skill never gets an `HTTPError`. The `mycroft.not.paired` branch in `_handle_api_error` does not run.
 

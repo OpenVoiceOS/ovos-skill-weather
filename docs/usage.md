@@ -3,7 +3,7 @@
 covers: example phrases for each intent of the en-US locale
 source: locale/en-US/intents/*.intent
 generated: no
-verify: python docs/verify_phrases.py
+verify: python docs/check_examples.py
 see: days.md, settings.md
 -->
 

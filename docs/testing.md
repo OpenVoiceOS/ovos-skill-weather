@@ -3,7 +3,7 @@
 covers: unit tests, end-to-end tests with the frozen clock and the stubbed forecast, golden utterances, the docs checks
 source: test/, .github/workflows/coverage.yml, .github/workflows/ovoscope.yml
 generated: no
-verify: python docs/verify_phrases.py
+verify: python docs/check_examples.py
 see: days.md
 -->
 
@@ -40,13 +40,17 @@ A weather answer changes with the clock and with the live forecast. The end-to-e
 
 ## Docs checks
 
-`docs/verify_phrases.py` sends each phrase in `usage.md` through a padacioso container of the en-US `.intent` files. It exits 1 when a phrase does not start the intent of its section:
+`docs/check_examples.py` runs the examples of the README and the pages with a frozen clock and fixed network answers. It needs the skill and `padacioso` installed, and it prints what it does not run:
+
+```bash
+python docs/check_examples.py
+```
+
+It also runs `docs/verify_phrases.py`, which sends each phrase in `usage.md` through a padacioso container of the en-US `.intent` files:
 
 ```bash
 python docs/verify_phrases.py
 ```
-
-The `verify` line in the agent hint of `README.md` compares the link table of the README with the files in `docs/`.
 
 ---
 [← Prev](openmeteo.md) · [Home](index.md)
