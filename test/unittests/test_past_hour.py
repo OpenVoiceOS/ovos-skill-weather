@@ -22,7 +22,6 @@ def _hours(asked):
             report.get_forecast_for_multiple_hours(intent_data)[0])
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-weather#327")
 @pytest.mark.parametrize("asked", [
     datetime.datetime(2026, 3, 4, 19, 30),  # "this evening", over two hours ago
     datetime.datetime(2026, 3, 4, 9, 0),    # "this morning"

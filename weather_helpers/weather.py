@@ -427,6 +427,21 @@ class WeatherReport:
 
         return forecast
 
+    @staticmethod
+    def _hour_index(intent_data) -> int:
+        """The entry of ``hourly`` that holds the hour the request asks about.
+
+        Entry 0 is the current hour. It also answers a time that is over, such
+        as "this evening" said at night.
+
+        Args:
+            intent_data: Parsed intent data
+        """
+        delta = intent_data.intent_datetime - intent_data.location_datetime
+        if delta < timedelta(0):
+            return 0
+        return int(delta / timedelta(hours=1)) + 1
+
     def get_forecast_for_hour(self, intent_data) -> Weather:
         """Use the intent to determine which hourly forecast satisfies the request.
 
@@ -436,12 +451,7 @@ class WeatherReport:
         Returns:
             A single hour of forecast data based on the intent data
         """
-        delta = intent_data.intent_datetime - intent_data.location_datetime
-        hour_delta = int(delta / timedelta(hours=1))
-        hour_index = hour_delta + 1
-        report = self.hourly[hour_index]
-
-        return report
+        return self.hourly[self._hour_index(intent_data)]
 
     def get_forecast_for_multiple_hours(self, intent_data) ->List[Weather]:
         """Use the intent to determine which hourly forecasts satisfies the request.
@@ -453,12 +463,7 @@ class WeatherReport:
         Returns:
             List of hourly forecasts
         """
-        delta = intent_data.intent_datetime - intent_data.location_datetime
-        hour_delta = int(delta / timedelta(hours=1))
-        hour_index = hour_delta + 1
-        forecast = self.hourly[hour_index:]
-
-        return forecast 
+        return self.hourly[self._hour_index(intent_data):]
 
     def get_weekend_forecast(self) -> List[Weather]:
         """Use the intent to determine which daily forecast(s) satisfies the request.
