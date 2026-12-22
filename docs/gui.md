@@ -19,9 +19,11 @@ The skill sends one GUI page with the answer to these requests:
 
 ## The session selects the screen
 
-Each GUI message carries the session of the request. ovos-gui uses the session to select the screen. A HiveMind satellite with a screen gets the page of its own request. The page does not open on the local device.
+Each GUI message carries the session of the request. ovos-gui uses the session to select the screen. A HiveMind satellite with a screen gets the page of its own request, and the page does not open on the local device. This needs the versions below.
 
 `ovos-bus-client` 2.11.30a1 is the first version that keeps the session on GUI messages.
+
+The device that runs the GUI service needs `ovos-gui>=1.6.0a1`. Older versions, the stable 1.3.4 included, ignore the session. The page of a satellite then opens on the local screen.
 
 ## What only the local device does
 
