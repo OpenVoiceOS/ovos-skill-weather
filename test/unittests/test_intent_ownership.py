@@ -81,6 +81,13 @@ def test_rain_snow_and_storm_phrasings_are_not_general_forecasts(lang, pattern):
     ("ca-ES", "plourà demà", "weather_condition"),
     ("es-ES", "nevará mañana", "weather_condition"),
     ("es-CO", "Lloverá este fin de semana", "weather_condition"),
+    pytest.param("pt-BR", "vai nevar amanhã em Gramado", "weather_condition", marks=pytest.mark.xfail(strict=True, reason="ovos-skill-weather#348")),
+    pytest.param("pt-BR", "vai haver tempestade no domingo", "weather_condition", marks=pytest.mark.xfail(strict=True, reason="ovos-skill-weather#348")),
+    pytest.param("nl-NL", "komt er onweer in Utrecht", "weather_condition", marks=pytest.mark.xfail(strict=True, reason="ovos-skill-weather#352")),
+    pytest.param("nl-NL", "gaat het regenen op dinsdag", "weather_condition", marks=pytest.mark.xfail(strict=True, reason="ovos-skill-weather#352")),
+    # weather.intent answers a weekend with both days
+    ("pt-BR", "vai chover este fim de semana", "weather"),
+    ("nl-NL", "gaat het regenen dit weekend", "weather"),
 ])
 def test_a_phrasing_has_exactly_one_owner(lang, utterance, owner):
     assert _owners_of(lang, utterance) == {owner}
