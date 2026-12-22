@@ -23,9 +23,11 @@ The skill gets each forecast from `https://api.open-meteo.com/v1/forecast`. Open
 | `current_weather` | `true` |
 | `hourly`, `daily` | the lists of variables in `get_report` |
 
+The location is the place in the question, or the location of the session when the question names no place. The homescreen report always uses the session, or the coordinates in its request.
+
 `settings.md` tells how the skill selects the units.
 
-Open-Meteo sends hourly data from 00:00 local time. The skill removes the hours before the current hour. It also calculates a daily humidity as the mean of the 24 hourly values of each day.
+Open-Meteo sends each time as a local time in the timezone of the request, and hourly data from 00:00. The skill keeps the times in that timezone. The skill removes the hours before the current hour. It also calculates a daily humidity as the mean of the 24 hourly values of each day.
 
 ## The cache
 

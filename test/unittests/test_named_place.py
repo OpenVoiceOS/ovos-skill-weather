@@ -108,10 +108,6 @@ def requested(params):
     return params["latitude"], params["longitude"], params["timezone"]
 
 
-xfail = pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-weather#374")
-
-
-@xfail
 @pytest.mark.parametrize("handler, utterance", [
     ("handle_weather", "what's the weather in paris"),
     ("handle_weather", "what is the 3 day forecast for paris"),
@@ -129,7 +125,6 @@ def test_the_request_is_for_the_place_in_the_question(ask, handler, utterance):
     assert requested(params) == PARIS
 
 
-@xfail
 def test_two_places_do_not_share_a_report(ask):
     question = "what is the temperature"
     answers = [ask("handle_temperature", question, place)[1]["temperature"]
@@ -138,7 +133,6 @@ def test_two_places_do_not_share_a_report(ask):
     assert answers == [temperature(PARIS, 0), temperature(KANSAS, 17), temperature(PARIS, 0)]
 
 
-@xfail
 @pytest.mark.parametrize("device, utterance, location, day, date", [
     # Thursday the 5th in Auckland is still Wednesday the 4th in Kansas
     (KANSAS, "what's the weather today in auckland", "auckland", "today", 5),
@@ -152,13 +146,11 @@ def test_the_day_is_the_day_of_the_place(ask, device, utterance, location, day, 
         == (day, temperature(PLACES[location], date))
 
 
-@xfail
 def test_the_hour_is_the_hour_of_the_place(ask):
     _, answer = ask("handle_temperature", "what is the temperature in auckland at 9 pm", "auckland")
     assert answer["temperature"] == temperature(AUCKLAND, 21)
 
 
-@xfail
 def test_the_report_holds_the_moments_of_the_place(ask, skill, monkeypatch):
     reports = []
     get_weather = skill._get_weather

@@ -34,7 +34,7 @@ When the intent match has a `unit` slot, a "fahrenheit" word in the slot selects
 
 ## Location
 
-The skill uses the location of the session: the coordinates and the timezone. Name a city in the phrase ("what is the weather in Houston") to get the weather for that city. When the skill cannot find the city, it says a line from `location_not_found.dialog`, for example "I can't find a city named Houston. Please try again".
+The skill uses the location of the session: the coordinates and the timezone. Name a city in the phrase ("what is the weather in Houston") to get the weather for that city. The request then has the coordinates and the timezone of the city, so "today" and "9 pm" are the day and the hour in that city. The units stay those of the session. When the skill cannot find the city, it says a line from `location_not_found.dialog`, for example "I can't find a city named Houston. Please try again".
 
 ## Time format
 
