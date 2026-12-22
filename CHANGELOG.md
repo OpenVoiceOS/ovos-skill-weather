@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.10a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.10a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.9a6...1.5.10a1)
+
+**Merged pull requests:**
+
+- fix: answer yes or no about the sky from the forecast in every locale [\#370](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/370) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.9a6](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.9a6) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.9a5...1.5.9a6)
@@ -373,10 +381,6 @@
 ## [1.2.1a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.2.1a1) (2026-09-07)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.2.0a4...1.2.1a1)
-
-**Merged pull requests:**
-
-- fix: repair template lines that fail to expand [\#246](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/246) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [1.2.0a4](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.2.0a4) (2026-09-07)
 
