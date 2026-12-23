@@ -1,1 +1,1 @@
-Прогноз на сегодня - максимум {high_temperature} и минимум {low_temperature}.
+{day}: максимум {high_temperature} и минимум {low_temperature}.

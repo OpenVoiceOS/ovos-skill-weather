@@ -11,7 +11,7 @@ The skill uses the unit system of the session. A `unit` slot in the intent match
 
 ## The unit system
 
-`WeatherConfig.scale` reads the `units` setting first. It uses the `system_unit` of the session only when that setting is `default`. `scale` accepts `metric` or `imperial`. Any other value gives `metric`.
+`WeatherConfig.scale` reads the `units` setting first. It uses the `system_unit` of the session only when that setting is `default`. `scale` accepts `metric` or `imperial`. It reads `celsius` as `metric` and `fahrenheit` as `imperial`. Any other value gives `metric`.
 
 | Scale | Temperature | Wind speed | Precipitation |
 | :--- | :--- | :--- | :--- |
@@ -27,18 +27,18 @@ When the intent match has a `unit` slot, a "fahrenheit" word in the slot selects
 | Value | Effect |
 | :--- | :--- |
 | `default` | use the `system_unit` of the session |
-| `celsius` | replaces the `system_unit` of the session with `celsius` |
-| `fahrenheit` | replaces the `system_unit` of the session with `fahrenheit` |
+| `celsius` | select the `metric` scale |
+| `fahrenheit` | select the `imperial` scale |
 
-`scale` accepts only `metric` and `imperial`, so the `celsius` and `fahrenheit` values both give `metric`.
+One scale selects all the units, so the setting also changes the units of wind speed and precipitation.
 
 ## Location
 
-The skill uses the location of the session: the coordinates and the timezone. Name a city in the phrase ("what is the weather in Houston") to get the weather for that city. When the skill cannot find the city, it says a line from `location_not_found.dialog`, for example "I can't find a city named Houston. Please try again".
+The skill uses the location of the session: the coordinates and the timezone. Name a city in the phrase ("what is the weather in Houston") to get the weather for that city. The request then has the coordinates and the timezone of the city, so "today" and "9 pm" are the day and the hour in that city. The units stay those of the session. When the skill cannot find the city, it says a line from `location_not_found.dialog`, for example "I can't find a city named Houston. Please try again".
 
 ## Time format
 
-The `time_format` of the session selects the clock for sunrise and sunset times. `full` gives a 24-hour time. Other values give a 12-hour time with a.m. or p.m.
+The `time_format` of the session selects the clock for each time that the skill speaks or shows. `full` gives a 24-hour time (pt-PT "dezoito e quarenta" for 18:40). Other values give a 12-hour time ("sete menos vinte").
 
 ---
-[← Prev](days.md) · [Home](index.md) · [Next →](openmeteo.md)
+[← Prev](days.md) · [Home](index.md) · [Next →](gui.md)

@@ -1,1 +1,1 @@
-Dnešní předpověď v {location} hlásí maxima {high_temperature} a minima {low_temperature}.
+{location}, {day}: maxima {high_temperature} a minima {low_temperature}.

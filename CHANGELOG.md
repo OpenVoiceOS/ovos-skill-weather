@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.5.12a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.12a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.11a1...1.5.12a1)
+
+**Merged pull requests:**
+
+- fix: ask Open-Meteo for the place in the question [\#391](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/391) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(locale\): the daily high and low name the day [\#387](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/387) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: the fahrenheit value of the units setting selects Fahrenheit [\#378](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/378) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: speak times on the 24-hour clock of the session [\#377](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/377) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.5.11a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.11a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.10a1...1.5.11a1)
+
+**Merged pull requests:**
+
+- ci: publish the alpha when a fork pull request is merged [\#390](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/390) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: show GUI pages for every session [\#368](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/368) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.10a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.10a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.9a6...1.5.10a1)
@@ -342,33 +362,17 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.3.2a1...1.4.0a1)
 
-**Merged pull requests:**
-
-- feat: locale balance — en-US fr-FR pt-PT eu-ES it-IT kab sv-SE oc-FR [\#255](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/255) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [1.3.2a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.3.2a1) (2026-09-10)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.3.1a1...1.3.2a1)
-
-**Merged pull requests:**
-
-- fix: locale vocab and slot gaps that misreport temperature and sky [\#256](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/256) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [1.3.1a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.3.1a1) (2026-09-07)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.3.0a1...1.3.1a1)
 
-**Merged pull requests:**
-
-- fix: native location prepositions in pt-PT, cs-CZ, pl-PL and sv-FI location.rx [\#253](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/253) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [1.3.0a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.3.0a1) (2026-09-07)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.2.3a1...1.3.0a1)
-
-**Merged pull requests:**
-
-- feat: every locale carries every en-US file [\#251](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/251) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [1.2.3a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.2.3a1) (2026-09-07)
 
