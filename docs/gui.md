@@ -32,7 +32,9 @@ The skill speaks and then returns. It does not wait for a screen. The event sche
 - The current weather shows the hourly page after 7 seconds, and the daily page 7 seconds after that.
 - The Mark 1 faceplate goes back to its idle state with the last page of the current weather. For a one-day forecast, this is 5 seconds after the speech.
 
-A new weather request or a stop from the same session cancels the later steps of that session.
+A new weather request or a stop from the same session cancels the later steps of that session, and sets its faceplate back to idle.
+
+The later steps end when the skill is unloaded. When this happens between two steps, a Mark 1 that runs as a satellite keeps the weather on its faceplate, and its mouth does not move with the speech. The next weather request or stop from that satellite corrects this.
 
 ## Mark 1 faceplate
 

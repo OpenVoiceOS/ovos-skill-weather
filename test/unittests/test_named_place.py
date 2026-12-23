@@ -83,7 +83,6 @@ def ask(skill, monkeypatch):
     monkeypatch.setattr(util, "_get_geo", geolocation)
     monkeypatch.setattr(util, "datetime", FrozenDatetime)
     monkeypatch.setattr(ovos_utils.time, "datetime", FrozenDatetime)
-    # the pauses between two screens
 
     def _ask(handler, utterance, location=None, device=KANSAS, **data):
         monkeypatch.setattr(ovos_utils.time, "get_config_tz", lambda: ZoneInfo(device[2]))

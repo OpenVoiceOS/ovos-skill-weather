@@ -81,8 +81,6 @@ class WeatherSkill(OVOSSkill):
                                    no_gui_fallback=True)
 
     def initialize(self):
-        # sessions with a scheduled next page or faceplate reset
-        self._followups = set()
         # TODO - skill api
         self.bus.on("skill-ovos-weather.openvoiceos.weather.request",
                     self.get_current_weather_homescreen)
@@ -654,10 +652,8 @@ class WeatherSkill(OVOSSkill):
         """Show the next page later, without a blocked handler. After the
         last page the Mark 1 faceplate is reset. The event carries the context
         of the request, so it reaches the session that asked."""
-        session_id = SessionManager.get().session_id
-        self._followups.add(session_id)
         self.schedule_event(self._run_followup, seconds, data={"pages": pages},
-                            name=f"followup_{session_id}")
+                            name=self._followup_name())
 
     def _run_followup(self, message: Message):
         pages = message.data["pages"]
@@ -666,15 +662,16 @@ class WeatherSkill(OVOSSkill):
         if len(pages) > 1:
             self._schedule_followup(pages[1:], PAGE_SECONDS)
         else:
-            self._followups.discard(SessionManager.get(message).session_id)
             self._reset_faceplate()
 
     def _cancel_followup(self):
-        session_id = SessionManager.get().session_id
-        if session_id in self._followups:
-            self._followups.discard(session_id)
-            self.cancel_scheduled_event(f"followup_{session_id}")
-            self._reset_faceplate()
+        self.cancel_scheduled_event(self._followup_name())
+        self._reset_faceplate()
+
+    @staticmethod
+    def _followup_name() -> str:
+        """One pending step for each session."""
+        return f"followup_{SessionManager.get().session_id}"
 
     def _reset_faceplate(self):
         self.enclosure.eyes_blink("b")

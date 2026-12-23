@@ -5,7 +5,7 @@ frame with no session as "default", the local device. Each test sends the
 message that ovos-core sends for a matched intent, so the real handler runs.
 
 Each session gets the same pages and the same faceplate messages. A handler
-speaks and returns: the event scheduler, faked here, runs the later steps.
+speaks and returns: the event scheduler of ovos-core runs the later steps.
 """
 import datetime
 import json
@@ -16,6 +16,7 @@ import pytest
 from ovos_bus_client.apis.gui import GUIInterface
 from ovos_bus_client.message import Message
 from ovos_bus_client.session import Session
+from ovos_bus_client.util.scheduler import EventScheduler
 from ovos_utils.fakebus import FakeBus
 
 from ovos_skill_weather import WeatherSkill
@@ -66,48 +67,50 @@ def _report():
 
 
 class Recorder:
-    """A loaded skill, the frames it puts on the bus and the events it schedules."""
+    """A loaded skill, the frames it puts on the bus and the scheduler that it uses.
 
-    def __init__(self):
+    The scheduler thread does not run: `fire` makes a step due."""
+
+    def __init__(self, schedule_file):
         self.frames = []
         self.contexts = []
-        # event name -> (seconds from now, data, context)
-        self.pending = {}
-        self.skill = WeatherSkill(bus=FakeBus(), skill_id=SKILL_ID)
-        self.skill.bus.on("message", self._record)
+        bus = FakeBus()
+        self.scheduler = EventScheduler(bus, schedule_file=str(schedule_file), autostart=False)
+        self.skill = WeatherSkill(bus=bus, skill_id=SKILL_ID)
+        bus.on("message", self._record)
+
+    @property
+    def pending(self):
+        """The schedules that the scheduler holds."""
+        return self.scheduler.all_schedules()
 
     def _record(self, frame):
         frame = json.loads(frame)
         session = frame["context"].get("session") or {}
         self.frames.append((frame["type"], session.get("session_id", "default"), frame["data"]))
         self.contexts.append((frame["type"], frame["context"]))
-        data = frame["data"]
-        if frame["type"] == "mycroft.scheduler.schedule_event":
-            self.pending[data["event"]] = (data["time"] - time.time(), data["data"], frame["context"])
-        elif frame["type"] == "mycroft.scheduler.remove_event":
-            self.pending.pop(data["event"], None)
 
-    def _run(self, message):
+    def _run(self, action):
         self.frames.clear()
         self.contexts.clear()
-        self.skill.bus.emit(message)
+        action()
         # scheduler requests are sent from a thread of the skill
         self.skill._scheduler_requests.join()
 
     def emit(self, msg_type, session_id, data=None, lang="en-US"):
         context = {"session": Session(session_id, lang=lang).serialize(),
                    "destination": f"{session_id}-peer"}
-        self._run(Message(msg_type, data or {}, context))
+        self._run(lambda: self.skill.bus.emit(Message(msg_type, data or {}, context)))
 
     def fire(self):
-        """Do what the event scheduler does when the one pending event is due."""
-        (event, (_, data, context)), = self.pending.items()
-        del self.pending[event]
-        self._run(Message(event, data, context))
+        """Make the one pending step due, and let the scheduler evaluate."""
+        schedule, = self.pending
+        schedule.deadline = time.monotonic()
+        self._run(self.scheduler.check_state)
 
     @property
     def delays(self):
-        return [round(seconds) for seconds, _, _ in self.pending.values()]
+        return [round(schedule.deadline - time.monotonic()) for schedule in self.pending]
 
     @property
     def faceplate(self):
@@ -144,8 +147,8 @@ class Recorder:
 
 
 @pytest.fixture
-def weather():
-    recorder = Recorder()
+def weather(tmp_path):
+    recorder = Recorder(tmp_path / "schedule.json")
 
     def now_local(tz=None):
         return NOW.astimezone(tz or datetime.timezone.utc)
@@ -179,7 +182,7 @@ def test_current_weather_pages_follow_as_scheduled_events(weather, session_id):
         assert weather.delays == [7]
         weather.fire()
         assert weather.pages == [(session_id, [page])]
-    assert weather.pending == {}
+    assert weather.pending == []
     assert [kind for kind, _, _ in weather.faceplate] == RESET
 
 
@@ -200,7 +203,7 @@ def test_one_day_faceplate_is_reset_after_the_speech(weather):
     weather.ask(*ONE_DAY, "default")
     types = [msg_type for msg_type, _, _ in weather.frames]
     speech = [i for i, t in enumerate(types) if t in ("speak", "ovos.utterance.speak")]
-    assert speech[-1] < types.index("mycroft.scheduler.schedule_event")
+    assert speech[-1] < types.index("ovos.scheduler.schedule")
     assert weather.delays == [5]
     weather.fire()
     assert [kind for kind, _, _ in weather.faceplate] == RESET
@@ -226,9 +229,27 @@ def test_later_steps_are_cancelled_for_their_session_only(weather, cancel):
         weather.emit(f"{SKILL_ID}.stop", "satellite")
     else:
         weather.ask("sunrise", "when is the sunrise", "satellite")
-    assert [data["pages"][0][0] for _, data, _ in weather.pending.values()] == ["HourlyForecast"]
-    assert [context["session"]["session_id"] for _, _, context in weather.pending.values()] == ["default"]
+    record, = [schedule.record for schedule in weather.pending]
+    assert record["data"]["pages"][0][0] == "HourlyForecast"
+    assert record["context"]["session"]["session_id"] == "default"
     assert weather.faceplate == [(kind, "satellite", "satellite-peer") for kind in RESET]
+
+
+def test_the_running_scheduler_shows_each_page_in_its_session(weather):
+    weather.scheduler.start()
+    try:
+        with patch("ovos_skill_weather.PAGE_SECONDS", 0.2):
+            weather.ask(*CURRENT, "satellite")
+            end = time.monotonic() + 10
+            while (len(weather.pages) < 3 or weather.pending) and time.monotonic() < end:
+                time.sleep(0.05)
+    finally:
+        weather.scheduler.shutdown()
+    assert weather.pages == [("satellite", [page]) for page in CYCLE]
+    assert [kind for kind, _, _ in weather.faceplate][-3:] == RESET
+    assert {(session_id, destination) for _, session_id, destination in weather.faceplate} == \
+        {("satellite", "satellite-peer")}
+    assert not [msg_type for msg_type, _, _ in weather.frames if msg_type.startswith("mycroft.schedule")]
 
 
 def test_satellite_stop_closes_only_its_screen(weather):
