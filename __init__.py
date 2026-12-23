@@ -374,15 +374,12 @@ class WeatherSkill(OVOSSkill):
             dialog = CurrentDialog(intent_data, weather.current)
             dialog.build_humidity_dialog()
             self._speak_weather(dialog)
-            if SessionManager.get().session_id == "default":
-                if self.gui.connected:
-                    sleep(7)
-                    self._display_hourly_forecast(weather.hourly, intent_data.display_location)
-                    sleep(7)
-                    four_day_forecast = weather.daily[1:5]
-                    self._display_multi_day_forecast(four_day_forecast, intent_data)
-                else:
-                    sleep(5)
+            # one page after the other, while the two dialogs are spoken
+            sleep(7)
+            self._display_hourly_forecast(weather.hourly, intent_data.display_location)
+            sleep(7)
+            four_day_forecast = weather.daily[1:5]
+            self._display_multi_day_forecast(four_day_forecast, intent_data)
             # reset mk1 faceplate
             self.enclosure.eyes_blink("b")
             self.enclosure.mouth_reset()
@@ -482,9 +479,7 @@ class WeatherSkill(OVOSSkill):
         if weather is not None:
             forecast = weather.get_forecast_for_date(intent_data)
             dialogs = self._build_forecast_dialogs([forecast], intent_data)
-            # gui.connected tells about this device, not about a satellite
-            if SessionManager.get().session_id != "default" or self.gui.connected:
-                self._display_one_day(forecast, intent_data)
+            self._display_one_day(forecast, intent_data)
             for dialog in dialogs:
                 self._speak_weather(dialog, wait=True)
 
@@ -504,8 +499,9 @@ class WeatherSkill(OVOSSkill):
         self.gui["windSpeed"] = forecast.wind_speed_max
         self.gui["humidity"] = forecast.humidity
         self.gui.show_page("SingleDay")
-        # and display in the mk1 faceplate
-        if SessionManager.get().session_id == "default":
+        # and display in the mk1 faceplate; its sleep comes before the speech,
+        # so a device with no GUI skips it
+        if SessionManager.get().session_id == "default" and self.gui.connected:
             self.enclosure.deactivate_mouth_events()
             self.enclosure.weather_display(
                 forecast.condition.code,
@@ -894,9 +890,4 @@ class WeatherSkill(OVOSSkill):
 
     def stop(self):
         # called during global stop only
-        if SessionManager.get().session_id == "default":
-            self.gui.release()
-        else:
-            # release() also emits mycroft.gui.screen.close with no session,
-            # which closes the page of the "default" session
-            self.gui.clear()
+        self.gui.release()

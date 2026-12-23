@@ -4,8 +4,8 @@ ovos-gui picks the screen from ``context.session.session_id``, and reads a
 frame with no session as "default", the local device. Each test sends the
 message that ovos-core sends for a matched intent, so the real handler runs.
 
-A satellite gets one page per request and its handler never sleeps. The Mark 1
-faceplate and the timed cycle of three pages belong to the local device.
+Each session gets the same pages, and no handler sleeps before it speaks. The
+Mark 1 faceplate belongs to the local device.
 """
 import datetime
 import json
@@ -25,6 +25,8 @@ HELPERS = "ovos_skill_weather.weather_helpers"
 NOW = datetime.datetime(2026, 3, 4, 14, 35, tzinfo=datetime.timezone.utc)
 
 CURRENT = ("weather", "what is the weather like")
+# the current weather shows three pages, one after the other
+CYCLE = ["CurrentWeather", "HourlyForecast", "DailyForecast"]
 ONE_DAY = ("weather", "how is the weather tomorrow")
 # (intent, utterance, page, lang)
 REQUESTS = [
@@ -137,35 +139,31 @@ def _local_gui(connected):
 def test_satellite_gets_its_page_at_once(weather, intent, utterance, page, lang, local_gui):
     with _local_gui(local_gui):
         weather.ask(intent, utterance, "satellite", lang)
-    assert weather.pages == [("satellite", [page])]
+    cycle = page == "CurrentWeather"
+    assert weather.pages == [("satellite", [name]) for name in (CYCLE if cycle else [page])]
     assert weather.gui_sessions == {"satellite"}
-    assert weather.sleeps == []
+    assert weather.sleeps == ([7, 7] if cycle else [])
     assert weather.faceplate_drawings == []
 
 
-@pytest.mark.parametrize("request_, local_gui, pages, sleeps", [
-    pytest.param(CURRENT, True, ["CurrentWeather", "HourlyForecast", "DailyForecast"], [7, 7], id="current_gui"),
-    pytest.param(CURRENT, False, ["CurrentWeather"], [5], id="current_no_gui"),
-    pytest.param(ONE_DAY, True, ["SingleDay"], [5], id="one_day_gui"),
+@pytest.mark.parametrize("request_, local_gui, pages, sleeps, drawings", [
+    pytest.param(CURRENT, True, CYCLE, [7, 7], 1, id="current_gui"),
+    pytest.param(CURRENT, False, CYCLE, [7, 7], 1, id="current_no_gui"),
+    pytest.param(ONE_DAY, True, ["SingleDay"], [5], 1, id="one_day_gui"),
+    pytest.param(ONE_DAY, False, ["SingleDay"], [], 0, id="one_day_no_gui"),
 ])
-def test_local_device_keeps_the_faceplate_and_the_page_cycle(weather, request_, local_gui, pages, sleeps):
+def test_local_device_pages_and_faceplate(weather, request_, local_gui, pages, sleeps, drawings):
     with _local_gui(local_gui):
         weather.ask(*request_, "default")
     assert weather.pages == [("default", [page]) for page in pages]
     assert weather.sleeps == sleeps
-    assert weather.faceplate_drawings == ["default"]
+    assert weather.faceplate_drawings == ["default"] * drawings
 
 
-def test_local_device_without_gui_gets_no_one_day_page(weather):
-    with _local_gui(False):
-        weather.ask(*ONE_DAY, "default")
-    assert weather.pages == []
-    assert weather.sleeps == []
-
-
-def test_satellite_stop_leaves_the_local_screen(weather):
+def test_satellite_stop_closes_only_its_screen(weather):
     weather.emit(f"{SKILL_ID}.stop", "satellite")
-    assert weather.closing == [("gui.clear.namespace", "satellite")]
+    assert weather.closing == [("gui.clear.namespace", "satellite"),
+                               ("mycroft.gui.screen.close", "satellite")]
     assert weather.gui_sessions == {"satellite"}
 
 
