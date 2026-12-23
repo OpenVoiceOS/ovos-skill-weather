@@ -11,13 +11,10 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-"""Mycroft skill for communicating weather information
+"""OpenVoiceOS skill that answers questions about the weather.
 
-This skill uses the Open Weather Map One Call API to retrieve weather data
-from around the globe (https://openweathermap.org/api/one-call-api).  It
-proxies its calls to the API through Mycroft's officially supported API,
-Selene.  The Selene API is also used to get geographical information about the
-city name provided in the request.
+The forecasts come from Open-Meteo (https://open-meteo.com), which needs no
+API key. ``ovos_utils.geolocation`` gives the coordinates of a named city.
 """
 from datetime import datetime, timedelta
 from time import sleep
@@ -397,7 +394,7 @@ class WeatherSkill(OVOSSkill):
         This is the first screen that shows.  Others will follow.
 
         Args:
-            weather: current weather conditions from Open Weather Maps
+            weather: current weather conditions from Open-Meteo
             weather_location: the geographical location of the reported weather
         """
         # display in GUI
@@ -445,7 +442,7 @@ class WeatherSkill(OVOSSkill):
         On the Mark II this screen is the final for current weather.  It can
         also be shown when the hourly forecast is requested.
 
-        :param weather: hourly weather conditions from Open Weather Maps
+        :param weather: hourly weather conditions from Open-Meteo
         """
         hourly_forecast = []
         for hour_count, hourly in enumerate(weather):
@@ -767,7 +764,7 @@ class WeatherSkill(OVOSSkill):
         return WeatherConfig(cfg)
 
     def _get_weather(self, intent_data: WeatherIntent) -> WeatherReport:
-        """Call the Open Weather Map One Call API to get weather information
+        """Get the weather report from Open-Meteo.
 
         Args:
             intent_data: Parsed intent data
