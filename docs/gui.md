@@ -29,7 +29,7 @@ The device that runs the GUI service needs `ovos-gui>=1.6.0a1`. Older versions, 
 
 ## What only the local device does
 
-The local device has the session `default`. Only this session has the Mark 1 faceplate, which shows the weather icon and the temperature for a few seconds. For a one-day forecast, the faceplate step needs a connected GUI, because it waits before the speech.
+The local device has the session `default`. It alone has the Mark 1 faceplate, which shows the weather icon and the temperature for a few seconds. For a one-day forecast, the faceplate step needs a connected GUI, because it waits before the speech.
 
 ## Stop
 
