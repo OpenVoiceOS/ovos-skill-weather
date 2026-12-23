@@ -1,8 +1,28 @@
 # Changelog
 
+## [1.5.15a2](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.15a2) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.15a1...1.5.15a2)
+
+**Merged pull requests:**
+
+- chore: name Open-Meteo in the text and drop the dead km/h branch [\#381](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/381) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.15a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.15a1) (2026-12-23)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.11a1...1.5.15a1)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.14a1...1.5.15a1)
+
+## [1.5.14a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.14a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.13a1...1.5.14a1)
+
+## [1.5.13a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.13a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.12a1...1.5.13a1)
+
+## [1.5.12a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.12a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.11a1...1.5.12a1)
 
 **Merged pull requests:**
 
@@ -322,10 +342,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.4.2a1...1.4.3a1)
 
-**Merged pull requests:**
-
-- fix: route the umbrella phrasings that no handler ever registered [\#258](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/258) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [1.4.2a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.4.2a1) (2026-09-18)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.4.1a2...1.4.2a1)
@@ -353,10 +369,6 @@
 ## [1.4.0a2](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.4.0a2) (2026-09-11)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.4.0a1...1.4.0a2)
-
-**Merged pull requests:**
-
-- Fix dead ¿/¡ leading punctuation in es-ES intent templates [\#260](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/260) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.4.0a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.4.0a1) (2026-09-11)
 
