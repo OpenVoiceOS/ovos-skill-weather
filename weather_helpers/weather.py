@@ -429,10 +429,12 @@ class WeatherReport:
 
     @staticmethod
     def _hour_index(intent_data) -> int:
-        """The entry of ``hourly`` that holds the hour the request asks about.
+        """The index of the ``hourly`` entry that answers the request.
 
-        Entry 0 is the current hour. It also answers a time that is over, such
-        as "this evening" said at night.
+        Entry 0 is the current hour. It answers each time before now, such as
+        "this evening" said at night. The present time gives entry 1, and each
+        full hour ahead adds one: at 21:35, both 21:55 and 22:00 give entry 1,
+        the forecast for 22:00.
 
         Args:
             intent_data: Parsed intent data

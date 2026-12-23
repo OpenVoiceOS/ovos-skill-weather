@@ -1,7 +1,7 @@
 """An hourly request reads the forecast list from its first entry on.
 
 ``WeatherReport.hourly`` starts at the current hour. A negative index would
-count from the end of the list and give a forecast about two days ahead.
+count from the end of the list and give a forecast for a later day.
 """
 import datetime
 from types import SimpleNamespace
@@ -29,6 +29,11 @@ def _hours(asked):
 ])
 def test_a_time_before_now_is_the_current_hour(asked):
     assert _hours(asked) == (0, 0)
+
+
+def test_the_present_time_is_the_next_hour():
+    # "later" asks for the present time
+    assert _hours(NOW) == (1, 1)
 
 
 def test_a_time_ahead_is_counted_from_the_current_hour():
