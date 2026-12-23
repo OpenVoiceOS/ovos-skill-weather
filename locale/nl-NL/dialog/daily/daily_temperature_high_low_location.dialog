@@ -1,1 +1,1 @@
-De voorspelling voor vandaag in {location} is een maximum van {high_temperature} en een minimum van {low_temperature}.
+{location}, {day}: een maximum van {high_temperature} en een minimum van {low_temperature}.
