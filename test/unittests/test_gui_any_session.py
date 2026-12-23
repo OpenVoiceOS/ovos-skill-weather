@@ -66,7 +66,7 @@ def _report():
 
 
 class Recorder:
-    """A loaded skill, the frames it puts on the bus and the sleeps it takes."""
+    """A loaded skill, the frames it puts on the bus and the events it schedules."""
 
     def __init__(self):
         self.frames = []
@@ -199,7 +199,8 @@ def test_satellite_faceplate_messages_go_to_the_satellite(weather, request_):
 def test_one_day_faceplate_is_reset_after_the_speech(weather):
     weather.ask(*ONE_DAY, "default")
     types = [msg_type for msg_type, _, _ in weather.frames]
-    assert types.index("speak") < types.index("mycroft.scheduler.schedule_event")
+    speech = [i for i, t in enumerate(types) if t in ("speak", "ovos.utterance.speak")]
+    assert speech[-1] < types.index("mycroft.scheduler.schedule_event")
     assert weather.delays == [5]
     weather.fire()
     assert [kind for kind, _, _ in weather.faceplate] == RESET
