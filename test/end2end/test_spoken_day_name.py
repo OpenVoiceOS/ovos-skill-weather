@@ -60,9 +60,9 @@ ROWS = {
     ],
 }
 
-# (lang, case) -> the defect, with the form a speaker says.
+# (lang, case) -> the open issue and the defect.
 KNOWN_DEFECTS = {
-    ("da-DK", "sunrise_tomorrow"): "da-DK 'i morgen' fills the location slot and the "
+    ("da-DK", "sunrise_tomorrow"): "issue #333: da-DK 'i morgen' fills the location slot and the "
                                    "geolocation lookup fails; the answer names 'torsdag'",
 }
 
