@@ -38,7 +38,7 @@ The skill uses the location of the session: the coordinates and the timezone. Na
 
 ## Time format
 
-The `time_format` of the session selects the clock for sunrise and sunset times. `full` gives a 24-hour time. Other values give a 12-hour time with a.m. or p.m.
+The `time_format` of the session selects the clock for each time that the skill speaks or shows. `full` gives a 24-hour time (pt-PT "dezoito e quarenta" for 18:40). Other values give a 12-hour time ("sete menos vinte").
 
 ---
 [← Prev](days.md) · [Home](index.md) · [Next →](gui.md)
