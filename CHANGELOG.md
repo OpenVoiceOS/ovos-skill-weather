@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.18a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.18a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.17a2...1.5.18a1)
+
+**Merged pull requests:**
+
+- fix: send each GUI page and release to the asking session [\#408](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/408) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.17a2](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.17a2) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.17a1...1.5.17a2)
@@ -365,10 +373,6 @@
 ## [1.4.2a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.4.2a1) (2026-09-18)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.4.1a2...1.4.2a1)
-
-**Merged pull requests:**
-
-- fix: the current sunset past dialog keeps its current prefix [\#268](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/268) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.4.1a2](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.4.1a2) (2026-09-17)
 
