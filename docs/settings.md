@@ -41,4 +41,4 @@ The skill uses the location of the session: the coordinates and the timezone. Na
 The `time_format` of the session selects the clock for sunrise and sunset times. `full` gives a 24-hour time. Other values give a 12-hour time with a.m. or p.m.
 
 ---
-[← Prev](days.md) · [Home](index.md) · [Next →](openmeteo.md)
+[← Prev](days.md) · [Home](index.md) · [Next →](gui.md)

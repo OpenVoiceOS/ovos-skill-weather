@@ -30,6 +30,7 @@ The forecast fills `<time>`. After the sunset, the skill uses `current_sunset_pa
 | [Phrases for each intent](usage.md) | the example phrases for each of the eight intents |
 | [How the skill speaks the day](days.md) | when the skill says "today" and when it says the weekday |
 | [Units and settings](settings.md) | how the skill selects metric or imperial units |
+| [Screens and sessions](gui.md) | the GUI page of each request, and which screen shows it |
 | [The Open-Meteo source](openmeteo.md) | what the skill asks Open-Meteo for, and what it says on an error |
 | [Run the tests](testing.md) | the unit tests, the end-to-end tests with the frozen clock, and the phrase check |
 
