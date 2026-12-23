@@ -301,3 +301,8 @@ Habrá una tormenta el (domingo|jueves|lunes|martes|miércoles|sábado|viernes)
 Habrá una tormenta mañana en {location}
 Habrá una tormenta pasado mañana 
 Va a llover el fin de semana en {location}
+# unvouched: machine draft, no Colombian Spanish speaker has read the lines below
+va a hacer sol (hoy|mañana) [en {location}]
+va a hacer sol el domingo [en {location}]
+(debería|debo) llevar sombrilla [hoy]
+necesito [una] sombrilla [hoy]

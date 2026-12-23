@@ -1,4 +1,3 @@
-gaat het (onweren|regenen|sneeuwen) op [(dinsdag|donderdag|maandag|overmorgen|vrijdag|woensdag|zaterdag|zondag)]
 wordt het (heet|koud|warm) op [(dinsdag|donderdag|maandag|overmorgen|vrijdag|woensdag|zaterdag|zondag)]
 (verwachting|weersverwachting) voor zaterdag en zondag
 wat (wordt|is) de verwachting voor
@@ -17,7 +16,6 @@ uurlijkse voorspelling voor het weer
 wat is de uur verwachting
 Wat is de verwachting weekend
 gaat het regenen dit weekend
-gaat het (onweren|regenen|sneeuwen) op [(dinsdag|donderdag|maandag|overmorgen|vrijdag|woensdag|zaterdag|zondag)] in {location}
 wordt het (heet|koud|warm) op [(dinsdag|donderdag|maandag|overmorgen|vrijdag|woensdag|zaterdag|zondag)] in {location}
 het weer in de (komende|volgende) (2|3|4|5|6|7|enkele|paar) dagen
 hoe (wordt|is) het weer in {location} [(dinsdag|donderdag|maandag|overmorgen|vrijdag|woensdag|zaterdag|zondag)]
@@ -145,8 +143,5 @@ hoe is het weer in {unit} in {location}
 wat voor weer wordt het (morgen|dit weekend|deze week) [in {location}]
 geef me de weersverwachting [voor {location}]
 hoe is het weer [in {location}]
-gaat het onweren [in {location}]
-wordt het onweer (vandaag|morgen|dinsdag) [in {location}]
 wat is de verwachting voor het weekend [in {location}]
-komt er onweer [in {location}]
 wat wordt het weer zaterdag en zondag [in {location}]

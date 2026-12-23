@@ -81,6 +81,13 @@ def test_rain_snow_and_storm_phrasings_are_not_general_forecasts(lang, pattern):
     ("ca-ES", "plourà demà", "weather_condition"),
     ("es-ES", "nevará mañana", "weather_condition"),
     ("es-CO", "Lloverá este fin de semana", "weather_condition"),
+    ("pt-BR", "vai nevar amanhã em Gramado", "weather_condition"),
+    ("pt-BR", "vai haver tempestade no domingo", "weather_condition"),
+    ("nl-NL", "komt er onweer in Utrecht", "weather_condition"),
+    ("nl-NL", "gaat het regenen op dinsdag", "weather_condition"),
+    # weather.intent answers a weekend with both days
+    ("pt-BR", "vai chover este fim de semana", "weather"),
+    ("nl-NL", "gaat het regenen dit weekend", "weather"),
 ])
 def test_a_phrasing_has_exactly_one_owner(lang, utterance, owner):
     assert _owners_of(lang, utterance) == {owner}

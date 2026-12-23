@@ -22,3 +22,5 @@ hvornår bliver det mørkt [i {location}]
 hvornår er det tusmørke [i {location}]
 hvornår bliver det aften [i {location}]
 hvad tid bliver det mørkt [i {location}]
+# unvouched: machine draft, no Danish speaker has read the lines below
+hvornår går solen ned i morgen i {location}

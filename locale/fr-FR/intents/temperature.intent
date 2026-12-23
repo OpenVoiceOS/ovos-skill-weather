@@ -114,3 +114,5 @@ va-t-il faire froid [à {location}]
 fait-il froid [à {location}]
 fait-il froid en ce moment [à {location}]
 il va faire froid [à {location}]
+# unvouched: machine draft, no French speaker has read the lines below
+quelle sera la température minimale cette nuit [à {location}]

@@ -248,3 +248,5 @@ sner det [i {location}]
 er vejret gråt og trist [i {location}]
 er himlen grå [i {location}]
 er det mørkt og trist vejr [i {location}]
+# unvouched: machine draft, no Danish speaker has read the lines below
+skinner solen [(i dag|i morgen)] [i {location}]

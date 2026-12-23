@@ -1,0 +1,16 @@
+# Times that follow "i" and are not places: "i morgen" is tomorrow, not a town.
+# "i celsius" names a unit.
+# source: the time phrases of intents/*.intent and the units of vocabulary/unit/unit.entity in this locale
+aften
+celsius
+dag
+denne uge
+denne weekend
+fahrenheit
+morgen
+morgen eftermiddag
+morgen tidlig
+morges
+nat
+weekenden
+øjeblikket
