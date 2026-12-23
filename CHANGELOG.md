@@ -1,8 +1,8 @@
 # Changelog
 
-## [1.5.12a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.12a1) (2026-12-23)
+## [1.5.13a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.13a1) (2026-12-23)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.11a1...1.5.12a1)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.11a1...1.5.13a1)
 
 **Merged pull requests:**
 
