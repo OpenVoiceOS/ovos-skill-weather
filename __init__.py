@@ -778,7 +778,7 @@ class WeatherSkill(OVOSSkill):
         weather = None
         if intent_data is not None:
             try:
-                weather = get_report(intent_data.config)
+                weather = get_report(intent_data.forecast_config)
             except HTTPError as api_error:
                 LOG.exception("Weather API failure")
                 self._handle_api_error(api_error)
