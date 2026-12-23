@@ -44,3 +44,15 @@ def test_the_persian_word_for_driving_is_not_a_unit(skill):
     session.lang = "fa-IR"
     message = Message("test", {"utterance": "هوا برای رانندگی چطور است"}, {"session": session.serialize()})
     assert skill._get_intent_data(message).config.temperature_unit == "celsius"
+
+
+@pytest.mark.parametrize("report,args", [("_report_multi_day_forecast", (3,)), ("_report_week_summary", ())])
+def test_a_forecast_of_several_days_reads_the_unit_word(skill, monkeypatch, report, args):
+    asked = []
+    monkeypatch.setattr(skill, "_get_weather", lambda intent: asked.append(intent.config.temperature_unit))
+    session = Session("unit-word-days", system_unit="metric")
+    session.lang = "en-US"
+    message = Message("test", {"utterance": "what is the 3 day forecast in fahrenheit"},
+                      {"session": session.serialize()})
+    getattr(skill, report)(message, *args)
+    assert asked == ["fahrenheit"]

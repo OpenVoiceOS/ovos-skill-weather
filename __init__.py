@@ -527,6 +527,7 @@ class WeatherSkill(OVOSSkill):
         """
         weather_config = self._get_weather_config(message)
         intent_data = WeatherIntent(message, weather_config)
+        self._apply_spoken_unit(intent_data)
         weather = self._get_weather(intent_data)
         if weather is not None:
             try:
@@ -583,6 +584,7 @@ class WeatherSkill(OVOSSkill):
         """
         weather_config = self._get_weather_config(message)
         intent_data = WeatherIntent(message, weather_config)
+        self._apply_spoken_unit(intent_data)
         weather = self._get_weather(intent_data)
         if weather is not None:
             forecast = weather.get_forecast_for_multiple_days(7)
@@ -745,13 +747,19 @@ class WeatherSkill(OVOSSkill):
             elif self.voc_match(intent_data.utterance, "later"):
                 intent_data.timeframe = HOURLY
                     
-            # few templates bind the unit to a slot, so read it from the utterance
-            if self.voc_match(intent_data.utterance, "fahrenheit"):
-                intent_data.config.settings["units"] = "imperial"
-            elif self.voc_match(intent_data.utterance, "celsius"):
-                intent_data.config.settings["units"] = "metric"
+            self._apply_spoken_unit(intent_data)
 
         return intent_data
+
+    def _apply_spoken_unit(self, intent_data: WeatherIntent):
+        """Select the unit that the question names.
+
+        Few templates bind the unit to a slot, so read it from the utterance.
+        """
+        if self.voc_match(intent_data.utterance, "fahrenheit"):
+            intent_data.config.settings["units"] = "imperial"
+        elif self.voc_match(intent_data.utterance, "celsius"):
+            intent_data.config.settings["units"] = "metric"
 
     def _get_weather_config(self, message=None):
         sess = SessionManager.get(message)
