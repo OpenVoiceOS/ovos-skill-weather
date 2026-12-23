@@ -56,3 +56,10 @@ def test_a_forecast_of_several_days_reads_the_unit_word(skill, monkeypatch, repo
                       {"session": session.serialize()})
     getattr(skill, report)(message, *args)
     assert asked == ["fahrenheit"]
+
+
+def test_the_persian_word_for_fahrenheit_selects_the_unit(skill):
+    session = Session("unit-word-fa-f", system_unit="metric")
+    session.lang = "fa-IR"
+    message = Message("test", {"utterance": "دما به فارنهایت چقدر است"}, {"session": session.serialize()})
+    assert skill._get_intent_data(message).config.temperature_unit == "fahrenheit"
