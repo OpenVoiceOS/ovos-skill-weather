@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.5.11a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.11a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.10a1...1.5.11a1)
+
+**Merged pull requests:**
+
+- ci: publish the alpha when a fork pull request is merged [\#390](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/390) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: show GUI pages for every session [\#368](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/368) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.10a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.10a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.9a6...1.5.10a1)
@@ -365,10 +374,6 @@
 ## [1.3.0a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.3.0a1) (2026-09-07)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.2.3a1...1.3.0a1)
-
-**Merged pull requests:**
-
-- feat: every locale carries every en-US file [\#251](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/251) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [1.2.3a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.2.3a1) (2026-09-07)
 
