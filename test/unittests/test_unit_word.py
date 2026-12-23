@@ -37,3 +37,10 @@ def test_a_unit_word_in_the_slot_selects_the_unit(skill):
 
 def test_a_question_with_no_unit_word_keeps_the_unit_of_the_session(skill):
     assert _unit(skill, "what is the temperature") == "celsius"
+
+
+def test_the_persian_word_for_driving_is_not_a_unit(skill):
+    session = Session("unit-word-fa", system_unit="metric")
+    session.lang = "fa-IR"
+    message = Message("test", {"utterance": "هوا برای رانندگی چطور است"}, {"session": session.serialize()})
+    assert skill._get_intent_data(message).config.temperature_unit == "celsius"
