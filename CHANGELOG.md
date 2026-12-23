@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.17a2](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.17a2) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.17a1...1.5.17a2)
+
+**Merged pull requests:**
+
+- test: the known defects of spoken times name their open issues [\#411](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/411) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.17a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.17a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.16a1...1.5.17a1)
@@ -365,10 +373,6 @@
 ## [1.4.1a2](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.4.1a2) (2026-09-17)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.4.1a1...1.4.1a2)
-
-**Merged pull requests:**
-
-- test: golden utterances for every locale [\#266](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/266) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.4.1a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.4.1a1) (2026-09-17)
 
