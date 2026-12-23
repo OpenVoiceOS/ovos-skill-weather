@@ -24,6 +24,9 @@ MILES_PER_HOUR = "miles per hour"
 INCH = "inch"
 MILLIMETER = "millimeter"
 
+# the unit system of each value that the units setting offers
+SETTING_SYSTEMS = {CELSIUS: METRIC, FAHRENHEIT: IMPERIAL}
+
 
 class WeatherConfig:
     """Build an object representing the configuration values for the weather skill."""
@@ -79,6 +82,7 @@ class WeatherConfig:
 
         system = skill_setting if skill_setting != "default" \
             else core_setting
+        system = SETTING_SYSTEMS.get(system, system)
 
         if system not in (METRIC, IMPERIAL):
             return METRIC

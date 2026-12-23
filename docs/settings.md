@@ -11,7 +11,7 @@ The skill uses the unit system of the session. A `unit` slot in the intent match
 
 ## The unit system
 
-`WeatherConfig.scale` reads the `units` setting first. It uses the `system_unit` of the session only when that setting is `default`. `scale` accepts `metric` or `imperial`. Any other value gives `metric`.
+`WeatherConfig.scale` reads the `units` setting first. It uses the `system_unit` of the session only when that setting is `default`. `scale` accepts `metric` or `imperial`. It reads `celsius` as `metric` and `fahrenheit` as `imperial`. Any other value gives `metric`.
 
 | Scale | Temperature | Wind speed | Precipitation |
 | :--- | :--- | :--- | :--- |
@@ -27,10 +27,10 @@ When the intent match has a `unit` slot, a "fahrenheit" word in the slot selects
 | Value | Effect |
 | :--- | :--- |
 | `default` | use the `system_unit` of the session |
-| `celsius` | replaces the `system_unit` of the session with `celsius` |
-| `fahrenheit` | replaces the `system_unit` of the session with `fahrenheit` |
+| `celsius` | select the `metric` scale |
+| `fahrenheit` | select the `imperial` scale |
 
-`scale` accepts only `metric` and `imperial`, so the `celsius` and `fahrenheit` values both give `metric`.
+One scale selects all the units, so the setting also changes the units of wind speed and precipitation.
 
 ## Location
 
