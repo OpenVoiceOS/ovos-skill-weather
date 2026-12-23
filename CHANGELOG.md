@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.16a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.16a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.15a2...1.5.16a1)
+
+**Merged pull requests:**
+
+- fix: a time before now reads the current hour of the forecast [\#376](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/376) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.15a2](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.15a2) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.15a1...1.5.15a2)
@@ -317,10 +325,6 @@
 ## [1.4.6a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.4.6a1) (2026-09-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.4.5a1...1.4.6a1)
-
-**Merged pull requests:**
-
-- fix: test floor ovoscope\>=1.8.5a1 and a thread-method pytest timeout [\#263](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/263) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.4.5a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.4.5a1) (2026-09-19)
 
