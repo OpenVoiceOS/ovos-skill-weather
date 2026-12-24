@@ -24,6 +24,9 @@ from ovos_skill_weather.weather_helpers.weather import WeatherReport
 
 SKILL_ID = "test.weather"
 HELPERS = "ovos_skill_weather.weather_helpers"
+# hivemind-core gives each satellite "<16 hex digits of its identity>:<its own session id>"
+HIVEMIND_SESSION = "3f2a9c1b7d4e6085:default"
+OTHER_HIVEMIND_SESSION = "b81d07f25c6e934a:default"
 NOW = datetime.datetime(2026, 3, 4, 14, 35, tzinfo=datetime.timezone.utc)
 
 CURRENT = ("weather", "what is the weather like")
@@ -174,7 +177,7 @@ def test_satellite_gets_its_page_at_once(weather, intent, utterance, page, lang,
     assert weather.gui_sessions == {"satellite"}
 
 
-@pytest.mark.parametrize("session_id", ["default", "satellite"])
+@pytest.mark.parametrize("session_id", ["default", "satellite", HIVEMIND_SESSION])
 def test_current_weather_pages_follow_as_scheduled_events(weather, session_id):
     weather.ask(*CURRENT, session_id)
     assert weather.pages == [(session_id, [CYCLE[0]])]
@@ -220,35 +223,38 @@ def test_no_wait_delays_the_first_speech(weather, request_, local_gui):
     assert spoken[0] - start < 2
 
 
+@pytest.mark.parametrize("session_id, other", [
+    ("satellite", "default"), (HIVEMIND_SESSION, OTHER_HIVEMIND_SESSION)], ids=["satellite", "hivemind"])
 @pytest.mark.parametrize("cancel", ["new_question", "stop"])
-def test_later_steps_are_cancelled_for_their_session_only(weather, cancel):
-    weather.ask(*CURRENT, "satellite")
-    weather.ask(*CURRENT, "default")
+def test_later_steps_are_cancelled_for_their_session_only(weather, cancel, session_id, other):
+    weather.ask(*CURRENT, session_id)
+    weather.ask(*CURRENT, other)
     assert len(weather.pending) == 2
     if cancel == "stop":
-        weather.emit(f"{SKILL_ID}.stop", "satellite")
+        weather.emit(f"{SKILL_ID}.stop", session_id)
     else:
-        weather.ask("sunrise", "when is the sunrise", "satellite")
+        weather.ask("sunrise", "when is the sunrise", session_id)
     record, = [schedule.record for schedule in weather.pending]
     assert record["data"]["pages"][0][0] == "HourlyForecast"
-    assert record["context"]["session"]["session_id"] == "default"
-    assert weather.faceplate == [(kind, "satellite", "satellite-peer") for kind in RESET]
+    assert record["context"]["session"]["session_id"] == other
+    assert weather.faceplate == [(kind, session_id, f"{session_id}-peer") for kind in RESET]
 
 
-def test_the_running_scheduler_shows_each_page_in_its_session(weather):
+@pytest.mark.parametrize("session_id", ["satellite", HIVEMIND_SESSION])
+def test_the_running_scheduler_shows_each_page_in_its_session(weather, session_id):
     weather.scheduler.start()
     try:
         with patch("ovos_skill_weather.PAGE_SECONDS", 0.2):
-            weather.ask(*CURRENT, "satellite")
+            weather.ask(*CURRENT, session_id)
             end = time.monotonic() + 10
             while (len(weather.pages) < 3 or weather.pending) and time.monotonic() < end:
                 time.sleep(0.05)
     finally:
         weather.scheduler.shutdown()
-    assert weather.pages == [("satellite", [page]) for page in CYCLE]
+    assert weather.pages == [(session_id, [page]) for page in CYCLE]
     assert [kind for kind, _, _ in weather.faceplate][-3:] == RESET
-    assert {(session_id, destination) for _, session_id, destination in weather.faceplate} == \
-        {("satellite", "satellite-peer")}
+    assert {(session, destination) for _, session, destination in weather.faceplate} == \
+        {(session_id, f"{session_id}-peer")}
     assert not [msg_type for msg_type, _, _ in weather.frames if msg_type.startswith("mycroft.schedule")]
 
 
