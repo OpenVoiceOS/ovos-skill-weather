@@ -1,1 +1,1 @@
-Podle dnešní předpovědi bude nejvyšší teplota {high_temperature} a nejnižší {low_temperature}.
+{day}: nejvyšší teplota {high_temperature} a nejnižší {low_temperature}.

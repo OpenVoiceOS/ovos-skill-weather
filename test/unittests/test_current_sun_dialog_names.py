@@ -27,7 +27,7 @@ SUNSET = datetime.datetime(2024, 3, 15, 18, 30)
 
 
 def _dialog():
-    config = SimpleNamespace(lang="en-US", country="United States")
+    config = SimpleNamespace(lang="en-US", country="United States", use_24hour=False)
     intent_data = SimpleNamespace(location=None, geolocation=None, config=config)
     weather = SimpleNamespace(sunrise=SUNRISE, sunset=SUNSET)
     return CurrentDialog(intent_data, weather)

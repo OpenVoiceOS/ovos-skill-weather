@@ -85,11 +85,11 @@ ROWS = {
     ],
 }
 
-# (lang, case) -> the defect, with the form a speaker says.
+# (lang, case) -> the open issue and the defect.
 KNOWN_DEFECTS = {
-    ("es-CO", "sunrise"): "the chronologia writer leaves out the article "
-                          "('siete y cinco'); TigreGotico/chronologia#1741",
-    ("da-DK", "sunrise_tomorrow"): "da-DK 'i morgen' fills the location slot and the "
+    ("es-CO", "sunrise"): "issue #410: the skill does not ask chronologia for the "
+                          "article of the hour ('siete y cinco')",
+    ("da-DK", "sunrise_tomorrow"): "issue #333: da-DK 'i morgen' fills the location slot and the "
                                    "geolocation lookup fails; the answer names 'torsdag'",
 }
 
@@ -147,8 +147,8 @@ def minicroft_factory():
             mc.stop()
 
 
-def _spoken(mc, lang, utterance):
-    session = Session(f"spoken-{lang}-{utterance}", time_format="half", system_unit="metric",
+def _spoken(mc, lang, utterance, time_format="half"):
+    session = Session(f"spoken-{lang}-{utterance}-{time_format}", time_format=time_format, system_unit="metric",
                       location={"lat": 38.7223, "lon": -9.1393, "tz": TZ})
     session.lang = lang
     message = Message("recognizer_loop:utterance",
@@ -180,3 +180,12 @@ def test_spoken_slot(minicroft_factory, lang, case, utterance, dialog, slot, exp
     if slot == "day":
         value, expected = value.casefold(), expected.casefold()
     assert value == expected
+
+
+@pytest.mark.timeout(600)
+def test_a_24_hour_session_hears_the_24_hour_clock(minicroft_factory):
+    speaks = _spoken(minicroft_factory("pt-PT"), "pt-PT", "a que horas se põe o sol hoje",
+                     time_format="full")
+    times = [m.data["meta"]["data"]["time"] for m in speaks
+             if "time" in m.data.get("meta", {}).get("data", {})]
+    assert times and times[0] == "dezoito e quarenta"

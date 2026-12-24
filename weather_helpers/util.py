@@ -21,7 +21,7 @@ import pytz
 from chronologia import DAY_PARTS, extract_timespan
 from ovos_date_parser import nice_date, nice_weekday
 from ovos_utils.geolocation import get_geolocation as _get_geo
-from ovos_utils.time import now_local, to_local
+from ovos_utils.time import now_local
 
 
 class LocationNotFoundError(ValueError):
@@ -30,21 +30,16 @@ class LocationNotFoundError(ValueError):
 
 
 def convert_to_local_datetime(isodate: str, timezone: str) -> datetime:
-    """Convert a timestamp to a datetime object in the requested timezone.
-
-    This function assumes it is passed a timestamp in the UTC timezone.  It
-    then adjusts the datetime to match the specified timezone.
+    """Read a time of the weather report as a time in the report's timezone.
 
     Args:
-        isodate: seconds since epoch
+        isodate: the local time in ISO 8601 format, with no offset
         timezone: the timezone of the weather report
 
     Returns:
-        A datetime in the user timezone
+        A datetime in the timezone of the weather report
     """
-    naive_datetime = datetime.fromisoformat(isodate)
-    tz_datetime = naive_datetime.astimezone(pytz.timezone(timezone))
-    return to_local(tz_datetime)
+    return pytz.timezone(timezone).localize(datetime.fromisoformat(isodate))
 
 
 def get_utterance_datetime(
@@ -168,13 +163,14 @@ def get_speakable_day_of_week(date_to_speak: datetime, lang: str):
     """Convert the time of the a daily weather forecast to a speakable day of week.
 
     Args:
-        date_to_speak: The date/time for the forecast being reported.
+        date_to_speak: The date/time for the forecast being reported, in the
+            timezone of its place. "today" is the day it is there.
 
     Returns:
         "today" or "yesterday" as a relative word, else the day of the week
         in the letter case of nice_date for that language.
     """
-    now = now_local()
+    now = now_local(date_to_speak.tzinfo)
     if (now.date() - date_to_speak.date()).days in (0, 1):
         return nice_date(date_to_speak, now=now, lang=lang)
     date_case = nice_date(date_to_speak, lang=lang)

@@ -78,6 +78,10 @@ class WeatherDialog:
         data = data or dict()
         return self.resources.render_dialog(dialog, data=data)
 
+    def _spoken_time(self, moment) -> str:
+        """The clock time in the language and the time format of the session."""
+        return spoken_time(moment, self.lang, self.config.use_24hour)
+
     def _add_location(self):
         """Add location information to the dialog."""
         if self.intent_data.location is None:
@@ -167,7 +171,7 @@ class CurrentDialog(WeatherDialog):
             self.name += "_sunrise_future"
         else:
             self.name += "_sunrise_past"
-        self.data = dict(time=spoken_time(self.weather.sunrise, self.lang))
+        self.data = dict(time=self._spoken_time(self.weather.sunrise))
         self._add_location()
 
     def build_sunset_dialog(self):
@@ -180,7 +184,7 @@ class CurrentDialog(WeatherDialog):
             self.name += "_sunset_future"
         else:
             self.name += "_sunset_past"
-        self.data = dict(time=spoken_time(self.weather.sunset, self.lang))
+        self.data = dict(time=self._spoken_time(self.weather.sunset))
         self._add_location()
 
     def build_wind_dialog(self):
@@ -217,7 +221,7 @@ class HourlyDialog(WeatherDialog):
         self.name += "_weather"
         self.data = dict(
             condition=self.translate(self.weather.condition.description),
-            time=spoken_time(self.weather.date_time, self.lang),
+            time=self._spoken_time(self.weather.date_time),
             temperature=self.weather.temperature,
         )
         self._add_location()
@@ -241,7 +245,7 @@ class HourlyDialog(WeatherDialog):
         """
         self.data = dict(
             condition=self.translate(self.weather.condition.description),
-            time=spoken_time(self.weather.date_time, self.lang),
+            time=self._spoken_time(self.weather.date_time),
         )
         if intent_match:
             self.name += "_condition_expected"
@@ -259,7 +263,7 @@ class HourlyDialog(WeatherDialog):
             speed=self.weather.wind_speed,
             speed_unit=self.translate(self.config.speed_unit),
             direction=self.translate(self.weather.wind_direction.lower()),
-            time=spoken_time(self.weather.date_time, self.lang),
+            time=self._spoken_time(self.weather.date_time),
         )
         self.name += "_wind_" + wind_strength
         self._add_location()
@@ -345,14 +349,14 @@ class DailyDialog(WeatherDialog):
     def build_sunrise_dialog(self):
         """Build the components necessary to speak the sunrise time."""
         self.name += "_sunrise"
-        self.data = dict(time=spoken_time(self.weather.sunrise, self.lang))
+        self.data = dict(time=self._spoken_time(self.weather.sunrise))
         self.data.update(day=get_speakable_day_of_week(self.weather.date_time, self.lang))
         self._add_location()
 
     def build_sunset_dialog(self):
         """Build the components necessary to speak the sunset time."""
         self.name += "_sunset"
-        self.data = dict(time=spoken_time(self.weather.sunset, self.lang))
+        self.data = dict(time=self._spoken_time(self.weather.sunset))
         self.data.update(day=get_speakable_day_of_week(self.weather.date_time, self.lang))
         self._add_location()
 

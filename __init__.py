@@ -11,16 +11,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-"""Mycroft skill for communicating weather information
+"""OpenVoiceOS skill that answers questions about the weather.
 
-This skill uses the Open Weather Map One Call API to retrieve weather data
-from around the globe (https://openweathermap.org/api/one-call-api).  It
-proxies its calls to the API through Mycroft's officially supported API,
-Selene.  The Selene API is also used to get geographical information about the
-city name provided in the request.
+The forecasts come from Open-Meteo (https://open-meteo.com), which needs no
+API key. ``ovos_utils.geolocation`` gives the coordinates of a named city.
 """
 from datetime import datetime, timedelta
-from time import sleep
 from typing import List, Optional
 
 from fractions import Fraction
@@ -60,6 +56,12 @@ from ovos_skill_weather.weather_helpers import (
 )
 
 TWELVE_HOUR = "half"
+
+
+# seconds each page of the current weather stays before the next one
+PAGE_SECONDS = 7
+# seconds the Mark 1 faceplate keeps a one-day forecast after the speech
+FACEPLATE_SECONDS = 5
 
 
 class WeatherSkill(OVOSSkill):
@@ -326,8 +328,7 @@ class WeatherSkill(OVOSSkill):
             intent_weather = weather.get_weather_for_intent(intent_data)
             dialog = get_dialog_for_timeframe(intent_data, intent_weather)
             dialog.build_sunrise_dialog()
-            if SessionManager.get().session_id == "default":
-                self._display_sunrise_sunset(intent_weather, intent_data.display_location)
+            self._display_sunrise_sunset(intent_weather, intent_data.display_location)
             self._speak_weather(dialog)
 
     @intent_handler("sunset.intent")
@@ -344,8 +345,7 @@ class WeatherSkill(OVOSSkill):
             intent_weather = weather.get_weather_for_intent(intent_data)
             dialog = get_dialog_for_timeframe(intent_data, intent_weather)
             dialog.build_sunset_dialog()
-            if SessionManager.get().session_id == "default":
-                self._display_sunrise_sunset(intent_weather, intent_data.display_location)
+            self._display_sunrise_sunset(intent_weather, intent_data.display_location)
             self._speak_weather(dialog)
 
     def _display_sunrise_sunset(self, forecast: Weather, weather_location: str):
@@ -370,29 +370,17 @@ class WeatherSkill(OVOSSkill):
         """
         weather = self._get_weather(intent_data)
         if weather is not None:
-
-            if SessionManager.get().session_id == "default":
-                self._display_current_conditions(weather, intent_data.display_location)
-
             dialog = CurrentDialog(intent_data,  weather.current)
             dialog.build_weather_dialog()
             self._speak_weather(dialog)
             dialog = CurrentDialog(intent_data, weather.current)
             dialog.build_humidity_dialog()
             self._speak_weather(dialog)
-            if SessionManager.get().session_id == "default":
-                if self.gui.connected:
-                    sleep(7)
-                    self._display_hourly_forecast(weather.hourly, intent_data.display_location)
-                    sleep(7)
-                    four_day_forecast = weather.daily[1:5]
-                    self._display_multi_day_forecast(four_day_forecast, intent_data)
-                else:
-                    sleep(5)
-            # reset mk1 faceplate
-            self.enclosure.eyes_blink("b")
-            self.enclosure.mouth_reset()
-            self.enclosure.activate_mouth_events()
+            self._display_current_conditions(weather, intent_data.display_location)
+            self._schedule_followup([
+                self._hourly_page(weather.hourly, intent_data.display_location),
+                self._daily_page(weather.daily[1:5]),
+            ], PAGE_SECONDS)
 
     def _display_current_conditions(self, weather: WeatherReport, weather_location: str):
         """Display current weather conditions on a screen.
@@ -400,7 +388,7 @@ class WeatherSkill(OVOSSkill):
         This is the first screen that shows.  Others will follow.
 
         Args:
-            weather: current weather conditions from Open Weather Maps
+            weather: current weather conditions from Open-Meteo
             weather_location: the geographical location of the reported weather
         """
         # display in GUI
@@ -438,17 +426,20 @@ class WeatherSkill(OVOSSkill):
             else:
                 dialog = HourlyDialog(intent_data, forecast[0])
                 dialog.build_weather_dialog()
-                if SessionManager.get().session_id == "default":
-                    self._display_hourly_forecast(forecast, intent_data.display_location)
+                self._display_hourly_forecast(forecast, intent_data.display_location)
                 self._speak_weather(dialog)
 
     def _display_hourly_forecast(self, weather: List[Weather], weather_location: str):
-        """Display hourly forecast on a device that supports the GUI.
+        """Display hourly forecast on a device that supports the GUI."""
+        self._show_page(*self._hourly_page(weather, weather_location))
+
+    def _hourly_page(self, weather: List[Weather], weather_location: str) -> list:
+        """The hourly forecast page, as its name and its GUI values.
 
         On the Mark II this screen is the final for current weather.  It can
         also be shown when the hourly forecast is requested.
 
-        :param weather: hourly weather conditions from Open Weather Maps
+        :param weather: hourly weather conditions from Open-Meteo
         """
         hourly_forecast = []
         for hour_count, hourly in enumerate(weather):
@@ -472,11 +463,12 @@ class WeatherSkill(OVOSSkill):
                     weatherCondition=hourly.condition.animated_code,
                 )
             )
-        self.gui["currentTimezone"] = self._format_dt(weather[0].date_time)
-        self.gui["weatherCode"] = weather[0].condition.animated_code
-        self.gui["weatherLocation"] = weather_location
-        self.gui["hourlyForecast"] = dict(hours=hourly_forecast)
-        self.gui.show_page("HourlyForecast")
+        return ["HourlyForecast", {
+            "currentTimezone": self._format_dt(weather[0].date_time),
+            "weatherCode": weather[0].condition.animated_code,
+            "weatherLocation": weather_location,
+            "hourlyForecast": dict(hours=hourly_forecast),
+        }]
 
     def _report_one_day_forecast(self, intent_data: WeatherIntent):
         """Handles all requests for a single day forecast.
@@ -488,10 +480,10 @@ class WeatherSkill(OVOSSkill):
         if weather is not None:
             forecast = weather.get_forecast_for_date(intent_data)
             dialogs = self._build_forecast_dialogs([forecast], intent_data)
-            if SessionManager.get().session_id == "default" and self.gui.connected:
-                self._display_one_day(forecast, intent_data)
+            self._display_one_day(forecast, intent_data)
             for dialog in dialogs:
                 self._speak_weather(dialog, wait=True)
+            self._schedule_followup([], FACEPLATE_SECONDS)
 
     def _display_one_day(self, forecast: Weather, intent_data: WeatherIntent):
         """Display the forecast for a single day
@@ -515,10 +507,6 @@ class WeatherSkill(OVOSSkill):
             forecast.condition.code,
             (forecast.temperature_high + forecast.temperature_low) / 2
         )
-        sleep(5)
-        self.enclosure.eyes_blink("b")
-        self.enclosure.mouth_reset()
-        self.enclosure.activate_mouth_events()
 
     def _report_multi_day_forecast(self, message: Message, days: int):
         """Handles all requests for multiple day forecasts.
@@ -527,6 +515,7 @@ class WeatherSkill(OVOSSkill):
         """
         weather_config = self._get_weather_config(message)
         intent_data = WeatherIntent(message, weather_config)
+        self._apply_spoken_unit(intent_data)
         weather = self._get_weather(intent_data)
         if weather is not None:
             try:
@@ -535,8 +524,7 @@ class WeatherSkill(OVOSSkill):
                 self.speak_dialog("seven_days_available")
                 forecast = weather.get_forecast_for_multiple_days(7)
             dialogs = self._build_forecast_dialogs(forecast, intent_data)
-            if SessionManager.get().session_id == "default":
-                self._display_multi_day_forecast(forecast, intent_data)
+            self._display_multi_day_forecast(forecast, intent_data)
             for dialog in dialogs:
                 self._speak_weather(dialog, wait=True)
 
@@ -551,8 +539,7 @@ class WeatherSkill(OVOSSkill):
         if weather is not None:
             forecast = weather.get_weekend_forecast()
             dialogs = self._build_forecast_dialogs(forecast, intent_data)
-            if SessionManager.get().session_id == "default":
-                self._display_multi_day_forecast(forecast, intent_data)
+            self._display_multi_day_forecast(forecast, intent_data)
             for dialog in dialogs:
                 self._speak_weather(dialog, wait=True)
 
@@ -583,13 +570,13 @@ class WeatherSkill(OVOSSkill):
         """
         weather_config = self._get_weather_config(message)
         intent_data = WeatherIntent(message, weather_config)
+        self._apply_spoken_unit(intent_data)
         weather = self._get_weather(intent_data)
         if weather is not None:
             forecast = weather.get_forecast_for_multiple_days(7)
             dialogs = self._build_weekly_condition_dialogs(forecast, intent_data)
             dialogs.append(self._build_weekly_temperature_dialog(forecast, intent_data))
-            if SessionManager.get().session_id == "default":
-                self._display_multi_day_forecast(forecast, intent_data)
+            self._display_multi_day_forecast(forecast, intent_data)
             for dialog in dialogs:
                 self._speak_weather(dialog)
 
@@ -634,13 +621,10 @@ class WeatherSkill(OVOSSkill):
             forecast: daily forecasts to display
             intent_data: Parsed intent data
         """
-        if SessionManager.get().session_id == "default":
-            self._display_multi_day_scalable(forecast)
+        self._show_page(*self._daily_page(forecast))
 
-    def _display_multi_day_scalable(self, forecast: List[Weather]):
-        """Display daily forecast data on GUI devices other than the Mark II.
-
-        The generic layout supports displaying two days of a forecast at a time.
+    def _daily_page(self, forecast: List[Weather]) -> list:
+        """The daily forecast page, as its name and its GUI values.
 
         Args:
             forecast: daily forecasts to display
@@ -657,8 +641,42 @@ class WeatherSkill(OVOSSkill):
                     date=nice_weekday(day.date_time, lang=self.lang)[:3],
                 )
             )
-        self.gui["forecast"] = dict(all=display_data)
-        self.gui.show_page("DailyForecast")
+        return ["DailyForecast", {"forecast": dict(all=display_data)}]
+
+    def _show_page(self, name: str, values: dict):
+        for key, value in values.items():
+            self.gui[key] = value
+        self.gui.show_page(name)
+
+    def _schedule_followup(self, pages: list, seconds: int):
+        """Show the next page later, without a blocked handler. After the
+        last page the Mark 1 faceplate is reset. The event carries the context
+        of the request, so it reaches the session that asked."""
+        self.schedule_event(self._run_followup, seconds, data={"pages": pages},
+                            name=self._followup_name())
+
+    def _run_followup(self, message: Message):
+        pages = message.data["pages"]
+        if pages:
+            self._show_page(*pages[0])
+        if len(pages) > 1:
+            self._schedule_followup(pages[1:], PAGE_SECONDS)
+        else:
+            self._reset_faceplate()
+
+    def _cancel_followup(self):
+        self.cancel_scheduled_event(self._followup_name())
+        self._reset_faceplate()
+
+    @staticmethod
+    def _followup_name() -> str:
+        """One pending step for each session."""
+        return f"followup_{SessionManager.get().session_id}"
+
+    def _reset_faceplate(self):
+        self.enclosure.eyes_blink("b")
+        self.enclosure.mouth_reset()
+        self.enclosure.activate_mouth_events()
 
     def _report_temperature(self, message: Message, temperature_type: str = None):
         """Handles all requests for a temperature.
@@ -735,7 +753,6 @@ class WeatherSkill(OVOSSkill):
         except ValueError:
             self.speak_dialog("cant_get_forecast")
         else:
-            unit = message.data.get("unit")
             _dt = intent_data.intent_datetime
             
             if _dt != intent_data.location_datetime:  # ie current
@@ -746,12 +763,19 @@ class WeatherSkill(OVOSSkill):
             elif self.voc_match(intent_data.utterance, "later"):
                 intent_data.timeframe = HOURLY
                     
-            if unit and self.voc_match(unit, "fahrenheit"):
-                intent_data.config.settings["units"] = "imperial"
-            elif unit and self.voc_match(unit, "celsius"):
-                intent_data.config.settings["units"] = "metric"
+            self._apply_spoken_unit(intent_data)
 
         return intent_data
+
+    def _apply_spoken_unit(self, intent_data: WeatherIntent):
+        """Select the unit that the question names.
+
+        Few templates bind the unit to a slot, so read it from the utterance.
+        """
+        if self.voc_match(intent_data.utterance, "fahrenheit"):
+            intent_data.config.settings["units"] = "imperial"
+        elif self.voc_match(intent_data.utterance, "celsius"):
+            intent_data.config.settings["units"] = "metric"
 
     def _get_weather_config(self, message=None):
         sess = SessionManager.get(message)
@@ -772,7 +796,7 @@ class WeatherSkill(OVOSSkill):
         return WeatherConfig(cfg)
 
     def _get_weather(self, intent_data: WeatherIntent) -> WeatherReport:
-        """Call the Open Weather Map One Call API to get weather information
+        """Get the weather report from Open-Meteo.
 
         Args:
             intent_data: Parsed intent data
@@ -780,10 +804,11 @@ class WeatherSkill(OVOSSkill):
         Returns:
             An object representing the data returned by the API
         """
+        self._cancel_followup()
         weather = None
         if intent_data is not None:
             try:
-                weather = get_report(intent_data.config)
+                weather = get_report(intent_data.forecast_config)
             except HTTPError as api_error:
                 LOG.exception("Weather API failure")
                 self._handle_api_error(api_error)
@@ -902,6 +927,5 @@ class WeatherSkill(OVOSSkill):
 
     def stop(self):
         # called during global stop only
-        session = SessionManager.get()
-        if session.session_id == "default":
-            self.gui.release()
+        self._cancel_followup()
+        self.gui.release()

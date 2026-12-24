@@ -1,1 +1,1 @@
-Сегодня в {location} прогнозируется максимум {high_temperature} и минимум {low_temperature}.
+{location}, {day}: максимум {high_temperature} и минимум {low_temperature}.

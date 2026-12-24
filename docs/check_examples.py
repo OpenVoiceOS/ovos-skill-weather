@@ -197,7 +197,7 @@ for time_format, value in rows:
 
 # places
 dialog = ask("weather", "what is the weather in houston", {"location": "houston"})[0]
-check("docs/settings.md", "latitude of a named place", "current_weather_location 38.72",
+check("docs/settings.md", "latitude of a named place", "current_weather_location 29.76",
       f"{dialog} {REQUESTS[0]['latitude']}")
 text = ask("weather", "what is the weather in xyzzy", {"location": "xyzzy"})[2]
 for name in ("docs/settings.md", "docs/openmeteo.md"):

@@ -7,18 +7,18 @@ verify: python docs/check_examples.py
 see: openmeteo.md
 -->
 
-The skill uses the unit system of the session. A `unit` slot in the intent match can change it for one answer.
+The skill uses the unit system of the session. A unit word in the question can change it for one answer.
 
 ## The unit system
 
-`WeatherConfig.scale` reads the `units` setting first. It uses the `system_unit` of the session only when that setting is `default`. `scale` accepts `metric` or `imperial`. Any other value gives `metric`.
+`WeatherConfig.scale` reads the `units` setting first. It uses the `system_unit` of the session only when that setting is `default`. `scale` accepts `metric` or `imperial`. It reads `celsius` as `metric` and `fahrenheit` as `imperial`. Any other value gives `metric`.
 
 | Scale | Temperature | Wind speed | Precipitation |
 | :--- | :--- | :--- | :--- |
 | `metric` | celsius | meter per second | millimeter |
 | `imperial` | fahrenheit | miles per hour | inch |
 
-When the intent match has a `unit` slot, a "fahrenheit" word in the slot selects `imperial` for that answer. A "celsius" word in the slot has no effect, because no locale has a `celsius.voc` file (issue [#342](https://github.com/OpenVoiceOS/ovos-skill-weather/issues/342)). The `fahrenheit.voc` file in `locale/<lang>/vocabulary/unit` holds the words. In en-US, only the `weather.intent` lines that end in `in {unit}` have the slot.
+A "fahrenheit" word in the question selects `imperial` for that answer. The skill reads it from the whole utterance, because only some templates bind the unit to a `unit` slot. A "celsius" word has no effect, because no locale has a `celsius.voc` file (issue [#342](https://github.com/OpenVoiceOS/ovos-skill-weather/issues/342)). The `fahrenheit.voc` file in `locale/<lang>/vocabulary/unit` holds the words.
 
 ## The units setting
 
@@ -28,26 +28,24 @@ When the intent match has a `unit` slot, a "fahrenheit" word in the slot selects
 | :--- | :--- | :--- |
 | `default` | celsius | fahrenheit |
 | `celsius` | celsius | celsius |
-| `fahrenheit` | celsius | celsius |
+| `fahrenheit` | fahrenheit | fahrenheit |
 
-The values `celsius` and `fahrenheit` replace the `system_unit` of the session. `scale` accepts only `metric` and `imperial`, so both values give `metric` ([#339](https://github.com/OpenVoiceOS/ovos-skill-weather/issues/339)). For Fahrenheit, keep `default` and set the system unit of OpenVoiceOS to `imperial`.
+One scale selects all the units, so the setting also changes the units of wind speed and precipitation.
 
 ## Location
 
-The skill asks for the forecast at the coordinates and in the timezone of the session.
+The skill uses the coordinates and the timezone of the session. When the question names a city ("what is the weather in Houston"), the request has the coordinates and the timezone of that city. The units stay those of the session.
 
-A city name in the question ("what is the weather in Houston") changes the city name in the answer. It does not change the coordinates of the request, so the forecast is for the device ([#374](https://github.com/OpenVoiceOS/ovos-skill-weather/issues/374)).
-
-When OpenStreetMap does not know the place, the skill says "An error occurred while processing a request in Weather Skill". It does not use `location_not_found.dialog` ([#393](https://github.com/OpenVoiceOS/ovos-skill-weather/issues/393)).
+When OpenStreetMap does not know the place, the skill says "An error occurred while processing a request in Weather Skill". A request for a number of days or for the week gets a line from `cant_get_forecast.dialog`. The skill does not use `location_not_found.dialog` ([#393](https://github.com/OpenVoiceOS/ovos-skill-weather/issues/393)).
 
 ## Time format
 
-Sunrise and sunset times use the 12-hour form for each `time_format` ([#335](https://github.com/OpenVoiceOS/ovos-skill-weather/issues/335)). For a sunset at 18:40:
+The `time_format` of the session selects the clock for each time that the skill speaks or shows. For a sunset at 18:40:
 
 | `time_format` | Spoken time |
 | :--- | :--- |
-| `full` | twenty to seven |
+| `full` | eighteen forty |
 | `half` | twenty to seven |
 
 ---
-[← Prev](days.md) · [Home](index.md) · [Next →](openmeteo.md)
+[← Prev](days.md) · [Home](index.md) · [Next →](gui.md)
