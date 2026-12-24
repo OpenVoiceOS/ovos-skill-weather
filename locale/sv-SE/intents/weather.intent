@@ -11,7 +11,7 @@ Hur blir vädret på (måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag) [i {
 Hur blir vädret (i kväll|i natt|imorgon bitti) [i {location}]
 Vad är prognosen för (i kväll|imorgon bitti) [i {location}]
 Kommer det att regna i natt [i {location}]
-Hur är vädret i {unit}
+Hur är vädret i (celsius|fahrenheit)
 Vad är morgondagens prognos [i {location}]
 Visa mig väderprognosen [i {location}]
 Hur är vädret i {location}

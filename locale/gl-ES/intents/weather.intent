@@ -234,8 +234,8 @@ Dime o tempo en {location}
 Dáme a previsión do tempo en {location}
 Tempo en {location}
 Previsión do tempo en {location}
-que tempo fai en {unit}
-que tempo fai en {unit} en {location}
+que tempo fai en (celsius|fahrenheit)
+que tempo fai en (celsius|fahrenheit) en {location}
 que tempo vai facer (mañá|esta fin de semana|esta semana) [en {location}]
 dime a previsión do tempo [en {location}]
 como está o tempo [en {location}]

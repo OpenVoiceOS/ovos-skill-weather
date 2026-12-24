@@ -11,7 +11,7 @@ Nolako eguraldia egingo du (astelehenean|asteartean|asteazkenean|osteguna|ostira
 Nolako eguraldia egingo du (gaur gauean|gaur arratsean|bihar goizean) [{location}]
 Zein da iragarpena (gaur gauerako|bihar goizerako) [{location}]
 Euria egingo du gaur gauean [{location}]
-Nolako eguraldia dago {unit} arabera
+Nolako eguraldia dago (celsius|fahrenheit) arabera
 Zein da biharko iragarpena [{location}]
 Erakutsi eguraldiaren iragarpena [{location}]
 Nolako eguraldia dago {location}

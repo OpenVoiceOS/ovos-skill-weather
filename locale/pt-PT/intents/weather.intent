@@ -11,7 +11,7 @@ Como vai estar o tempo (na segunda|na terça|na quarta|na quinta|na sexta|no sá
 Como vai estar o tempo (hoje à noite|esta noite|amanhã de manhã) [em {location}]
 Qual é a previsão para (hoje à noite|amanhã de manhã) [em {location}]
 Vai chover durante a noite [em {location}]
-Como está o tempo em {unit}
+Como está o tempo em (celsius|fahrenheit)
 Qual é a previsão para amanhã [em {location}]
 Mostra-me a previsão do tempo [em {location}]
 Como está o tempo em {location}
