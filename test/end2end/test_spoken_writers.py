@@ -9,8 +9,9 @@ is machine-written and needs_manual until a native speaker confirms it. A row
 whose current output differs from the grammar is a strict xfail in
 ``KNOWN_DEFECTS``.
 
-Cases: sunrise and sunset today (time), sunrise tomorrow (day, Thursday) and
-the weather on Friday 2026-03-06 (day). Day names compare without case.
+Cases: the sunrise today, which is over, and the sunset today, which is to
+come (time), sunrise tomorrow (day, Thursday) and the weather on Friday
+2026-03-06 (day). Day names compare without case.
 """
 import datetime
 from unittest import mock
@@ -30,55 +31,55 @@ HELPERS = "ovos_skill_weather.weather_helpers"
 # (case, utterance, dialog, slot, expected)
 ROWS = {
     "pt-PT": [
-        ("sunrise", "a que horas nasce o sol hoje", "daily_sunrise", "time", "sete e cinco"),
+        ("sunrise", "a que horas nasce o sol hoje", "current_sunrise_past", "time", "sete e cinco"),
         ("sunset", "a que horas se põe o sol hoje", "daily_sunset", "time", "sete menos vinte"),
         ("sunrise_tomorrow", "a que horas nasce o sol amanhã", "daily_sunrise", "day", "quinta-feira"),
         ("weekday", "como vai estar o tempo na sexta-feira", "daily", "day", "sexta-feira"),
     ],
     "pt-BR": [
-        ("sunrise", "a que horas nasce o sol hoje", "daily_sunrise", "time", "sete e cinco"),
+        ("sunrise", "a que horas nasce o sol hoje", "current_sunrise_past", "time", "sete e cinco"),
         ("sunset", "a que horas o sol se põe hoje", "daily_sunset", "time", "seis e quarenta"),
         ("sunrise_tomorrow", "a que horas nasce o sol amanhã", "daily_sunrise", "day", "quinta-feira"),
         ("weekday", "como vai estar o tempo na sexta-feira", "daily", "day", "sexta-feira"),
     ],
     "es-CO": [
-        ("sunrise", "a qué hora amanece hoy", "daily_sunrise", "time", "las siete y cinco"),
+        ("sunrise", "a qué hora amanece hoy", "current_sunrise_past", "time", "las siete y cinco"),
         ("sunset", "a qué hora se pone el sol hoy", "daily_sunset", "time", "veinte para las siete"),
         ("sunrise_tomorrow", "a qué hora amanece mañana", "daily_sunrise", "day", "jueves"),
         ("weekday", "cómo estará el clima el viernes", "daily", "day", "viernes"),
     ],
     "fr-FR": [
-        ("sunrise", "à quelle heure se lève le soleil aujourd'hui", "daily_sunrise", "time", "sept heures cinq"),
+        ("sunrise", "à quelle heure se lève le soleil aujourd'hui", "current_sunrise_past", "time", "sept heures cinq"),
         ("sunset", "à quelle heure se couche le soleil aujourd'hui", "daily_sunset", "time", "sept heures moins vingt"),
         ("sunrise_tomorrow", "à quelle heure se lève le soleil demain", "daily_sunrise", "day", "jeudi"),
         ("weekday", "quel temps fera-t-il vendredi", "daily", "day", "vendredi"),
     ],
     "it-IT": [
-        ("sunrise", "a che ora sorge il sole oggi", "daily_sunrise", "time", "sette e cinque"),
+        ("sunrise", "a che ora sorge il sole oggi", "current_sunrise_past", "time", "sette e cinque"),
         ("sunset", "a che ora tramonta il sole oggi", "daily_sunset", "time", "sei e quaranta"),
         ("sunrise_tomorrow", "quando c'è l'alba domani", "daily_sunrise", "day", "giovedì"),
         ("weekday", "che tempo farà venerdì", "daily", "day", "venerdì"),
     ],
     "de-DE": [
-        ("sunrise", "wann ist heute Sonnenaufgang", "daily_sunrise", "time", "fünf nach sieben"),
+        ("sunrise", "wann ist heute Sonnenaufgang", "current_sunrise_past", "time", "fünf nach sieben"),
         ("sunset", "wann ist heute Sonnenuntergang", "daily_sunset", "time", "zwanzig vor sieben"),
         ("sunrise_tomorrow", "wann ist morgen Sonnenaufgang", "daily_sunrise", "day", "Donnerstag"),
         ("weekday", "wie wird das Wetter am Freitag", "daily", "day", "Freitag"),
     ],
     "nl-NL": [
-        ("sunrise", "hoe laat gaat de zon vandaag op", "daily_sunrise", "time", "vijf over zeven"),
+        ("sunrise", "hoe laat gaat de zon vandaag op", "current_sunrise_past", "time", "vijf over zeven"),
         ("sunset", "hoe laat gaat de zon vandaag onder", "daily_sunset", "time", "tien over halfzeven"),
         ("sunrise_tomorrow", "hoe laat gaat de zon morgen op", "daily_sunrise", "day", "donderdag"),
         ("weekday", "hoe is het weer vrijdag", "daily", "day", "vrijdag"),
     ],
     "da-DK": [
-        ("sunrise", "hvornår står solen op", "daily_sunrise", "time", "fem over syv"),
+        ("sunrise", "hvornår står solen op", "current_sunrise_past", "time", "fem over syv"),
         ("sunset", "hvad tid går solen ned", "daily_sunset", "time", "tyve i syv"),
         ("sunrise_tomorrow", "hvornår står solen op i morgen", "daily_sunrise", "day", "torsdag"),
         ("weekday", "hvordan bliver vejret på fredag", "daily", "day", "fredag"),
     ],
     "en-US": [
-        ("sunrise", "when is sunrise today", "daily_sunrise", "time", "five past seven"),
+        ("sunrise", "when is sunrise today", "current_sunrise_past", "time", "five past seven"),
         ("sunset", "when is sunset today", "daily_sunset", "time", "twenty to seven"),
         ("sunrise_tomorrow", "when is sunrise tomorrow", "daily_sunrise", "day", "thursday"),
         ("weekday", "what's the forecast for friday", "daily", "day", "friday"),

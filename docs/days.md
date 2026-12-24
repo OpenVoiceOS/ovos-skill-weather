@@ -7,13 +7,15 @@ verify: python -m pytest test/end2end/test_spoken_day_name.py -q
 see: testing.md
 -->
 
-A daily answer has a `{day}` slot. With the clock at Wednesday 4 March 2026, the en-US skill fills it like this:
+A daily answer has a `{day}` slot. With the clock at Wednesday 4 March 2026, 14:35, the en-US skill fills it like this:
 
 ```text
-"when is sunrise today"          -> day = today
+"when is sunset today"           -> day = today
 "when is sunrise tomorrow"       -> day = thursday
 "what's the forecast for friday" -> day = friday
 ```
+
+The daily dialogs are in the future tense. For a sunrise or a sunset that is over, the skill uses the `current_sunrise_past` or `current_sunset_past` dialogs. These say "today" in fixed text and have no `{day}` slot.
 
 `test/end2end/test_spoken_day_name.py` checks these rows and the same rows in other locales.
 

@@ -351,6 +351,10 @@ class DailyDialog(WeatherDialog):
         self.name += "_sunrise"
         self.data = dict(time=self._spoken_time(self.weather.sunrise))
         self.data.update(day=get_speakable_day_of_week(self.weather.date_time, self.lang))
+        # The daily dialogs are in the future tense. The forecast starts today,
+        # so a sunrise that is over is the sunrise of today.
+        if self.weather.sunrise < now_local():
+            self.name = f"{CURRENT}_sunrise_past"
         self._add_location()
 
     def build_sunset_dialog(self):
@@ -358,6 +362,9 @@ class DailyDialog(WeatherDialog):
         self.name += "_sunset"
         self.data = dict(time=self._spoken_time(self.weather.sunset))
         self.data.update(day=get_speakable_day_of_week(self.weather.date_time, self.lang))
+        # as for the sunrise: a sunset that is over is the sunset of today
+        if self.weather.sunset < now_local():
+            self.name = f"{CURRENT}_sunset_past"
         self._add_location()
 
     def build_wind_dialog(self):
