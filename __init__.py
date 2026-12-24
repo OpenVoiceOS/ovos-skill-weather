@@ -670,8 +670,9 @@ class WeatherSkill(OVOSSkill):
 
     @staticmethod
     def _followup_name() -> str:
-        """One pending step for each session."""
-        return f"followup_{SessionManager.get().session_id}"
+        """One pending step for each session. The session id is in hex, because the
+        scheduler refuses a name with ":" and the id of a HiveMind satellite has one."""
+        return f"followup_{SessionManager.get().session_id.encode().hex()}"
 
     def _reset_faceplate(self):
         self.enclosure.eyes_blink("b")
