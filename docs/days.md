@@ -3,19 +3,19 @@
 covers: the day word in daily answers: today, the weekday, the letter case
 source: weather_helpers/util.py (get_speakable_day_of_week), weather_helpers/dialog.py
 generated: no
-verify: python -m pytest test/end2end/test_spoken_day_name.py -q
+verify: python docs/check_examples.py
 see: testing.md
 -->
 
 A daily answer has a `{day}` slot. With the clock at Wednesday 4 March 2026, the en-US skill fills it like this:
 
 ```text
-"when is sunrise today"          -> day = today
-"when is sunrise tomorrow"       -> day = thursday
+"when is sunrise today" -> day = today
+"when is sunrise tomorrow" -> day = thursday
 "what's the forecast for friday" -> day = friday
 ```
 
-`test/end2end/test_spoken_day_name.py` checks these rows and the same rows in other locales.
+`test/end2end/test_spoken_day_name.py` checks the day word in other locales too.
 
 ## The rule
 

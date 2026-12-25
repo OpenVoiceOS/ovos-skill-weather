@@ -3,25 +3,11 @@
 covers: the reading order of the docs and one line for each page
 source: docs/
 generated: no
-verify: diff <(ls docs/*.md | grep -v index.md | xargs -n1 basename | sort) <(grep -o '([a-z0-9-]*\.md)' docs/index.md | tr -d '()' | sort -u)
+verify: python docs/check_examples.py
 see: ../README.md
 -->
 
-The skill speaks the current weather and the forecast for your location or for a city that you name.
-
-## Quickstart
-
-```bash
-uv pip install --prerelease=allow ovos-skill-weather
-```
-
-Say "when is the sunset". The skill answers with one of three sentences, for example:
-
-```text
-the sun will set at <time> today
-```
-
-The forecast fills `<time>`. After the sunset, the skill uses `current_sunset_past_local.dialog` instead, for example "the sun set at <time> today".
+The skill speaks the current weather and the forecast for your location or for a city that you name. The [README](../README.md) gives the install command.
 
 ## Pages
 

@@ -3,7 +3,7 @@
 covers: what the skill does, install, a quickstart and the docs link table
 source: pyproject.toml
 generated: no
-verify: diff <(ls docs/*.md | xargs -n1 basename | sort) <(grep -o '(docs/[a-z0-9-]*\.md)' README.md | sed 's%(docs/%%; s%)%%' | sort -u)
+verify: python docs/check_examples.py
 see: docs/index.md
 -->
 
@@ -15,22 +15,26 @@ An OVOS skill that speaks the current weather, forecasts, temperatures, wind, hu
 uv pip install --prerelease=allow ovos-skill-weather
 ```
 
+Run the command in the Python environment that runs OVOS, then restart OVOS. These pages describe the pre-release. The stable release on PyPI is older and needs `ovos-workshop` below 8.
+
 OVOS loads the skill through the `opm.skill` entry point `ovos-skill-weather.openvoiceos`.
 
 ## Quickstart
 
+With a forecast that has the sunset at 18:40, the skill fills the slot of its answer like this:
+
 ```text
-"when is the sunset" -> the sun will set at <time> today
-"when is the sunset" -> the sun set at <time> today   (after the sunset)
+"when is the sunset" -> time = twenty to seven
 ```
 
-The skill selects one of three sentences for this answer. The forecast fills `<time>`.
+The skill selects a line of `daily_sunset_local.dialog`, for example "the sun will set at twenty to seven today". After the sunset, the answer stays in the future tense ([#331](https://github.com/OpenVoiceOS/ovos-skill-weather/issues/331)).
+
+A city name in a question selects the forecast of that city.
 
 ## Documentation
 
 | Page | Contents |
 | :--- | :--- |
-| [Docs index](docs/index.md) | the reading order |
 | [Phrases for each intent](docs/usage.md) | example phrases and the intent that each one starts |
 | [How the skill speaks the day](docs/days.md) | today, the weekday, and the letter case |
 | [Units and settings](docs/settings.md) | metric or imperial, the units setting, a unit in the phrase |

@@ -3,7 +3,7 @@
 covers: how the skill selects metric or imperial units, the units setting, a unit in the phrase, the location
 source: weather_helpers/config.py, __init__.py (_get_weather_config, _get_intent_data), settingsmeta.json
 generated: no
-verify: (p=$(grep -o '^| `[a-z]*` | use the' docs/settings.md | cut -d'`' -f2); c=$(python3 -c "import json; print(json.load(open('settingsmeta.json'))['skillMetadata']['sections'][0]['fields'][1]['value'])"); [ "$p" = "$c" ] || { echo "default units: page $p, code $c"; exit 1; }; p=$(grep -o '`[a-z]*` gives a 24-hour' docs/settings.md | cut -d'`' -f2); c=$(grep -o 'time_format == "[a-z]*"' __init__.py | cut -d'"' -f2); [ "$p" = "$c" ] || { echo "clock: page $p, code $c"; exit 1; }; echo OK)
+verify: python docs/check_examples.py
 see: openmeteo.md
 -->
 
@@ -22,23 +22,30 @@ A "fahrenheit" word in the question selects `imperial` for that answer. The skil
 
 ## The units setting
 
-`settingsmeta.json` defines one setting, `units`:
+`settingsmeta.json` defines one setting, `units`. This table gives the temperature unit of the answer:
 
-| Value | Effect |
-| :--- | :--- |
-| `default` | use the `system_unit` of the session |
-| `celsius` | select the `metric` scale |
-| `fahrenheit` | select the `imperial` scale |
+| `units` value | Session `metric` | Session `imperial` |
+| :--- | :--- | :--- |
+| `default` | celsius | fahrenheit |
+| `celsius` | celsius | celsius |
+| `fahrenheit` | fahrenheit | fahrenheit |
 
 One scale selects all the units, so the setting also changes the units of wind speed and precipitation.
 
 ## Location
 
-The skill uses the location of the session: the coordinates and the timezone. Name a city in the phrase ("what is the weather in Houston") to get the weather for that city. The request then has the coordinates and the timezone of the city, so "today" and "9 pm" are the day and the hour in that city. The units stay those of the session. When the skill cannot find the city, it says a line from `location_not_found.dialog`, for example "I can't find a city named Houston. Please try again".
+The skill uses the coordinates and the timezone of the session. When the question names a city ("what is the weather in Houston"), the request has the coordinates and the timezone of that city. The units stay those of the session.
+
+When OpenStreetMap does not know the place, the skill says "An error occurred while processing a request in Weather Skill". A request for a number of days or for the week gets a line from `cant_get_forecast.dialog`. The skill does not use `location_not_found.dialog` ([#393](https://github.com/OpenVoiceOS/ovos-skill-weather/issues/393)).
 
 ## Time format
 
-The `time_format` of the session selects the clock for each time that the skill speaks or shows. `full` gives a 24-hour time (pt-PT "dezoito e quarenta" for 18:40). Other values give a 12-hour time ("sete menos vinte").
+The `time_format` of the session selects the clock for each time that the skill speaks or shows. For a sunset at 18:40:
+
+| `time_format` | Spoken time |
+| :--- | :--- |
+| `full` | eighteen forty |
+| `half` | twenty to seven |
 
 ---
 [← Prev](days.md) · [Home](index.md) · [Next →](gui.md)
