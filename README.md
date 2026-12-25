@@ -1,56 +1,47 @@
-[![gitlocalized ](https://gitlocalize.com/repo/9611/whole_project/badge.svg)](https://gitlocalize.com/repo/9662?utm_source=badge) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/OpenVoiceOS/ovos-skill-weather)
-
 # <img src='https://rawgithub.com/FortAwesome/Font-Awesome/master/svgs/solid/sun.svg' card_color='#FEE255' width='50' height='50' style='vertical-align:bottom'/> Weather
-Weather conditions and forecasts
+<!-- agent-hint
+covers: what the skill does, install, a quickstart and the docs link table
+source: pyproject.toml
+generated: no
+verify: python docs/check_examples.py
+see: docs/index.md
+-->
 
-## About 
-Get weather conditions, forecasts, expected precipitation and more!  By default, it will tell
-you about your device's configured location. You can also ask for other cities around the world. 
+An OVOS skill that speaks the current weather, forecasts, temperatures, wind, humidity, rain, sunrise and sunset. The data comes from [Open-Meteo](https://open-meteo.com). The skill needs no API key and no user account.
 
-Current conditions and weather forecasts come from [OpenMeteo](https://open-meteo.com).
+## Install
 
-The temperature is shown in Celsius or Fahrenheit depending on the preferences set in your configuration or skill settings.
-You can ask specifically for a unit that differs from your configuration.
+```bash
+uv pip install --prerelease=allow ovos-skill-weather
+```
 
-No API key or user accounts required
+Run the command in the Python environment that runs OVOS, then restart OVOS. These pages describe the pre-release. The stable release on PyPI is older and needs `ovos-workshop` below 8.
 
-## Examples 
-### Current Conditions
-* "What is the weather?"
-* "What is the weather in Houston?"
+OVOS loads the skill through the `opm.skill` entry point `ovos-skill-weather.openvoiceos`.
 
-### Daily Forecasts
-* "What is the forecast tomorrow?"
-* "What is the forecast in London tomorrow?"
-* "What is the weather going to be like Tuesday?"
-* "What is the weather for the next three days?"
-* "What is the weather this weekend?"
-  
-### Temperatures
-* "What's the temperature?"
-* "What's the temperature in Paris tomorrow in Celsius?"
-* "What's the high temperature tomorrow"
-* "Will it be cold on Tuesday"
+## Quickstart
 
-### Specific Weather Conditions
-* "When will it rain next?"
-* "How windy is it?"
-* "What's the humidity?"
-* "Is it going to snow?"
-* "Is it going to snow in Baltimore?"
-* "When is the sunset?"
+With a forecast that has the sunset at 18:40, the skill fills the slot of its answer like this:
 
-## Credits
-OpenVoiceOS (@OpenVoiceOS)
-Mycroft AI (@MycroftAI)
+```text
+"when is the sunset" -> time = twenty to seven
+```
 
-## Category
-**Daily**
+The skill selects a line of `daily_sunset_local.dialog`, for example "the sun will set at twenty to seven today". After the sunset, the answer stays in the future tense ([#331](https://github.com/OpenVoiceOS/ovos-skill-weather/issues/331)).
 
-## Tags
-#weather
-#forecast
-#rain
-#humidity
-#snow
-#temperature
+A city name in a question selects the forecast of that city.
+
+## Documentation
+
+| Page | Contents |
+| :--- | :--- |
+| [Phrases for each intent](docs/usage.md) | example phrases and the intent that each one starts |
+| [How the skill speaks the day](docs/days.md) | today, the weekday, and the letter case |
+| [Units and settings](docs/settings.md) | metric or imperial, the units setting, a unit in the phrase |
+| [Screens and sessions](docs/gui.md) | the GUI page of each request, and which screen shows it |
+| [The Open-Meteo source](docs/openmeteo.md) | the request, the cache and the errors |
+| [Run the tests](docs/testing.md) | unit tests, end-to-end tests with the frozen clock, the phrase check |
+
+## License
+
+[Apache-2.0](./LICENSE). Credits: OpenVoiceOS, Mycroft AI.

@@ -46,8 +46,6 @@ def get_report(cfg: WeatherConfig):
         windspeed_unit = "mph"
     elif cfg.speed_unit == METER_PER_SECOND:
         windspeed_unit = "ms"
-    elif cfg.speed_unit == KILOMETER_PER_HOUR:
-        windspeed_unit = "kmh"
     else:
         raise ValueError("invalid speed unit")
 
