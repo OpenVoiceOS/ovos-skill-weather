@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.18a2](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.18a2) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.18a1...1.5.18a2)
+
+**Merged pull requests:**
+
+- docs: true examples, a script that runs them, and AGENTS.md [\#399](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/399) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.18a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.18a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.17a2...1.5.18a1)
@@ -361,10 +369,6 @@
 ## [1.4.4a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.4.4a1) (2026-09-19)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.4.3a1...1.4.4a1)
-
-**Merged pull requests:**
-
-- fix\(locale\): group or drop the six weather\_condition lines with a bare pipe [\#271](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/271) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.4.3a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.4.3a1) (2026-09-19)
 
