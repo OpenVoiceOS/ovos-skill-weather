@@ -1,10 +1,10 @@
-"""Pin the spoken times and days that the ovos-date-parser writers give.
+"""Pin the spoken times and days that the skill gives.
 
 Each row sends one utterance through the m2v pipeline with the clock frozen
 at Wednesday 2026-03-04 14:35 Europe/Lisbon and Open-Meteo stubbed with a
 fixed report: sunrise 07:05, sunset 18:40 on every day. The test checks one
 slot of the ``speak`` message metadata. The expected values are written by
-hand from the locale grammar, not read back from ovos-date-parser. Every row
+hand from the locale grammar, not read back from the writer. Every row
 is machine-written and needs_manual until a native speaker confirms it. A row
 whose current output differs from the grammar is a strict xfail in
 ``KNOWN_DEFECTS``.

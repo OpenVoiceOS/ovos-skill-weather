@@ -11,8 +11,8 @@ A daily answer has a `{day}` slot. With the clock at Wednesday 4 March 2026, the
 
 ```text
 "when is sunrise today" -> day = today
-"when is sunrise tomorrow" -> day = thursday
-"what's the forecast for friday" -> day = friday
+"when is sunrise tomorrow" -> day = Thursday
+"what's the forecast for friday" -> day = Friday
 ```
 
 `test/end2end/test_spoken_day_name.py` checks the day word in other locales too.
@@ -21,11 +21,17 @@ A daily answer has a `{day}` slot. With the clock at Wednesday 4 March 2026, the
 
 `get_speakable_day_of_week` in `weather_helpers/util.py` selects the word:
 
-1. When the forecast day is today, or the day before today, the skill uses the relative word from `ovos_date_parser.nice_date` ("today").
-2. For every other day, the skill uses the weekday from `ovos_date_parser.nice_weekday`. A forecast for tomorrow says the weekday, not "tomorrow".
-3. The first letter of the weekday follows the letter case of `nice_date` for the language. de-DE gives "Donnerstag". en-US, pt-PT and fr-FR give a lowercase first letter.
+1. When the forecast day is today, or the day before today, the skill uses the relative word from `chronologia.spoken.spoken_date` ("today").
+2. For every other day, the skill uses the weekday from `spoken_date`. A forecast for tomorrow says the weekday, not "tomorrow".
+3. The weekday has the letter case of the language: "Thursday" in en-US, "Donnerstag" in de-DE, "jeudi" in fr-FR. The ru-RU dialogs have no preposition before the day, so ru-RU gives it with the weekday: "в четверг".
 
-The multi-day screen on a GUI shows the first three letters of `nice_weekday`.
+## On a screen
+
+`chronologia.written` writes each date and clock time that a GUI shows. The clock is the 12-hour or 24-hour clock of the session.
+
+- The multi-day screen shows the abbreviated weekday: "Thu", de-DE "Do".
+- The hourly screen shows the hour: "6 PM" or "18:00", cs-CZ "6 odp.".
+- The other screens show the abbreviated date in the order of the session: "Wed, Mar 4" or "Wed, 4 Mar". A language with one order only keeps it. oc-FR has no written date with names, so it shows the ISO date.
 
 ## Where the day goes
 

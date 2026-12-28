@@ -4,8 +4,7 @@ Each row sends one utterance through the m2v pipeline with the clock frozen
 at Wednesday 2026-03-04 14:35 Europe/Lisbon and Open-Meteo stubbed with a
 fixed report. The test checks the day slot of the speak message
 metadata. The expected weekday names are written by hand from the locale
-grammar, not read back from ovos-date-parser. Today is the relative word.
-The letter case is the case that ovos-date-parser nice_date gives each locale.
+grammar, not read back from the writer. Today is the relative word.
 """
 import datetime
 from unittest import mock
@@ -55,8 +54,8 @@ ROWS = {
     ],
     "en-US": [
         ("sunrise_today", "when is sunrise today", "daily_sunrise", "day", "today"),
-        ("sunrise_tomorrow", "when is sunrise tomorrow", "daily_sunrise", "day", "thursday"),
-        ("weekday", "what's the forecast for friday", "daily", "day", "friday"),
+        ("sunrise_tomorrow", "when is sunrise tomorrow", "daily_sunrise", "day", "Thursday"),
+        ("weekday", "what's the forecast for friday", "daily", "day", "Friday"),
     ],
 }
 

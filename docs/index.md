@@ -25,7 +25,6 @@ The skill speaks the current weather and the forecast for your location or for a
 | Library | Use in the skill |
 | :--- | :--- |
 | [ovos-workshop](https://github.com/OpenVoiceOS/ovos-workshop) | the skill framework |
-| [chronologia](https://github.com/TigreGotico/chronologia) | reads the day, the part of the day and the number of days of a request |
+| [chronologia](https://github.com/TigreGotico/chronologia) | reads the day, the part of the day and the number of days of a request, and writes the dates and times of the answers and the screens |
 | [numtag](https://github.com/TigreGotico/numtag) | finds the number of days in a multi-day request |
-| [ovos-date-parser](https://github.com/OpenVoiceOS/ovos-date-parser) | speaks the dates and times in the answers |
 | [ovos-utterance-normalizer](https://github.com/OpenVoiceOS/ovos-utterance-normalizer) | normalizes the utterance before intent matching |
