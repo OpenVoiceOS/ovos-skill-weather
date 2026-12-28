@@ -37,12 +37,11 @@ class TestSpokenTimePtBR(unittest.TestCase):
     def test_minutes_past_noon(self):
         self.assertEqual(self._say(12, 10), "meio-dia e dez")
 
-    def test_whole_hour_falls_back_to_nice_time(self):
-        # chronologia refuses the pt-BR whole hour in the phrase style
+    def test_whole_hour(self):
         self.assertEqual(self._say(7, 0), "sete em ponto")
 
 
 class TestSpokenTimeOtherLocales(unittest.TestCase):
-    def test_en_us_keeps_nice_time(self):
+    def test_en_us(self):
         dt = datetime.datetime(2026, 3, 4, 7, 5)
         self.assertEqual(spoken_time(dt, "en-US"), "five past seven")

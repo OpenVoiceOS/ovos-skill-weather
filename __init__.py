@@ -22,12 +22,9 @@ from typing import List, Optional
 from fractions import Fraction
 
 from chronologia import extract_duration
+from chronologia.spoken import UnsupportedForm
+from chronologia.written import written_date, written_time
 from numtag import Kind, Reason, tag_numbers
-from ovos_date_parser import (
-    nice_time,
-    nice_weekday,
-    get_date_strings
-)
 from ovos_bus_client.message import Message
 from ovos_bus_client.session import SessionManager
 from ovos_utils import classproperty
@@ -448,13 +445,9 @@ class WeatherSkill(OVOSSkill):
             if hour_count > 4:
                 break
             if self.time_format == TWELVE_HOUR:
-                # The datetime builtin returns hour in two character format.  Convert
-                # to a integer and back again to remove the leading zero when present.
-                hour = int(hourly.date_time.strftime("%I"))
-                am_pm = hourly.date_time.strftime(" %p")
-                formatted_time = str(hour) + am_pm
+                formatted_time = written_time(self.lang, hourly.date_time.hour, clock="12h")
             else:
-                formatted_time = hourly.date_time.strftime("%H:00")
+                formatted_time = written_time(self.lang, hourly.date_time.hour, 0, clock="24h")
             hourly_forecast.append(
                 dict(
                     time=formatted_time,
@@ -638,7 +631,8 @@ class WeatherSkill(OVOSSkill):
                     weatherCondition=day.condition.animated_code,
                     highTemperature=day.temperature_high,
                     lowTemperature=day.temperature_low,
-                    date=nice_weekday(day.date_time, lang=self.lang)[:3],
+                    date=written_date(self.lang, weekday=day.date_time.weekday(),
+                                      width="abbreviated"),
                 )
             )
         return ["DailyForecast", {"forecast": dict(all=display_data)}]
@@ -852,38 +846,21 @@ class WeatherSkill(OVOSSkill):
         Returns:
             A localized string representing the datetime
         """
-        dt_strings = get_date_strings(dt, lang=self.lang)
-        wd_abbr = dt_strings["weekday_string"][:3].capitalize()
-        month = dt_strings["month_string"].capitalize()
-        day = dt_strings["day_string"]
-        time = dt_strings["time_string"]
+        fields = dict(day=dt.day, month=dt.month, weekday=dt.weekday(), width="abbreviated")
+        try:
+            date = written_date(self.lang, order=self.date_format, **fields)
+        except UnsupportedForm:
+            try:
+                # the language has one order only for a date with names
+                date = written_date(self.lang, **fields)
+            except UnsupportedForm:
+                date = dt.date().isoformat()
+        return f"{date} {self._format_time(dt)}" if incl_time else date
 
-        if self.date_format == "MDY":
-            dt_string = f"{wd_abbr}, {month} {day}"
-        else:
-            dt_string = f"{wd_abbr}, {day} {month}"
-        if incl_time:
-            return dt_string + f" {time}"
-        
-        return dt_string
-    
     def _format_time(self, dt: datetime) -> str:
-        """Format the datetime into a string for GUI display.
-
-        The datetime builtin returns hour in two character format.  Remove the
-        leading zero when present.
-
-        Args:
-            date_time: the sunrise or sunset
-
-        Returns:
-            the value to display on the screen
-        """
-        return nice_time(dt,
-                         lang=self.lang,
-                         speech=False,
-                         use_24hour = self.use_24h,
-                         use_ampm = not self.use_24h)
+        """The clock time for the screen, on the clock of the session."""
+        return written_time(self.lang, dt.hour, dt.minute,
+                            clock="24h" if self.use_24h else "12h")
 
     @skill_api_method
     def get_current_weather_homescreen(self, message=None):

@@ -38,6 +38,8 @@ Column {
         horizontalAlignment: Text.AlignHCenter
         font.weight: Font.Bold
         font.pixelSize: width * 0.3
+        fontSizeMode: Text.HorizontalFit
+        minimumPixelSize: 5
         color: dayNightTime == "day" ? "black" : "white"
         text: forecastData.time
     }

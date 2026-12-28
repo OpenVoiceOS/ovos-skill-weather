@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 import pytz
 from chronologia import DAY_PARTS, extract_timespan
-from ovos_date_parser import nice_date, nice_weekday
+from chronologia.spoken import spoken_date
 from ovos_utils.geolocation import get_geolocation as _get_geo
 from ovos_utils.time import now_local
 
@@ -167,17 +167,14 @@ def get_speakable_day_of_week(date_to_speak: datetime, lang: str):
             timezone of its place. "today" is the day it is there.
 
     Returns:
-        "today" or "yesterday" as a relative word, else the day of the week
-        in the letter case of nice_date for that language.
+        "today" or "yesterday" as a relative word, else the day of the week.
     """
     now = now_local(date_to_speak.tzinfo)
     if (now.date() - date_to_speak.date()).days in (0, 1):
-        return nice_date(date_to_speak, now=now, lang=lang)
-    date_case = nice_date(date_to_speak, lang=lang)
-    day = nice_weekday(date_to_speak, lang=lang)
-    if date_case[:1].isupper():
-        return day[:1].upper() + day[1:]
-    return day[:1].lower() + day[1:]
+        return spoken_date(lang, day=date_to_speak.day, month=date_to_speak.month,
+                           year=date_to_speak.year, now=now.date())
+    # the Russian dialogs have no preposition before the day: "в пятницу"
+    return spoken_date(lang, weekday=date_to_speak.weekday(), at=lang.startswith("ru"))
 
 
 def chunk_list(it: list, size: int) -> List[tuple]:

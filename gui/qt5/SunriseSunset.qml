@@ -43,6 +43,8 @@ WeatherDelegate {
                 verticalAlignment: Text.AlignVCenter
                 font.weight: Font.Bold
                 font.pixelSize: sunriseSunset.width * 0.1
+                fontSizeMode: Text.HorizontalFit
+                minimumPixelSize: 5
                 color: dayNightTime == "day" ? "black" : "white"
                 text: sessionData.sunrise
             }
@@ -74,6 +76,8 @@ WeatherDelegate {
                 verticalAlignment: Text.AlignVCenter
                 font.weight: Font.Bold
                 font.pixelSize: sunriseSunset.width * 0.1
+                fontSizeMode: Text.HorizontalFit
+                minimumPixelSize: 5
                 color: dayNightTime == "day" ? "black" : "white"
                 text: sessionData.sunset
             }
