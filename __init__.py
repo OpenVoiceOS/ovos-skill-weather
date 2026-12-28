@@ -390,8 +390,8 @@ class WeatherSkill(OVOSSkill):
         """
         # display in GUI
         self.gui["weatherCode"] = weather.current.condition.animated_code
-        self.gui["currentTimezone"] = self._format_dt(weather.current.date_time.now(),
-                                                      incl_time=True)
+        local_time = datetime.now(weather.current.date_time.tzinfo)
+        self.gui["currentTimezone"] = self._format_dt(local_time, incl_time=True)
         self.gui["currentTemperature"] = weather.current.temperature
         self.gui["weatherCondition"] = weather.current.condition.image
         self.gui["weatherLocation"] = weather_location
