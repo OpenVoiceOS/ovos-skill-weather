@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.19a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.19a1) (2026-12-28)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.18a2...1.5.19a1)
+
+**Merged pull requests:**
+
+- fix: write dates and times with chronologia [\#417](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/417) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.18a2](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.18a2) (2026-12-25)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.18a1...1.5.18a2)
@@ -361,10 +369,6 @@
 ## [1.4.5a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.4.5a1) (2026-09-19)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.4.4a1...1.4.5a1)
-
-**Merged pull requests:**
-
-- fix\(locale\): restore the slot names the translations renamed [\#273](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/273) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.4.4a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.4.4a1) (2026-09-19)
 
