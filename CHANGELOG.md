@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.20a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.20a1) (2026-12-28)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.19a1...1.5.20a1)
+
+**Merged pull requests:**
+
+- fix: show the clock of the place of the weather report [\#420](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/420) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.19a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.19a1) (2026-12-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.18a2...1.5.19a1)
