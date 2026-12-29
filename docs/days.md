@@ -25,6 +25,10 @@ A daily answer has a `{day}` slot. With the clock at Wednesday 4 March 2026, the
 2. For every other day, the skill uses the weekday from `spoken_date`. A forecast for tomorrow says the weekday, not "tomorrow".
 3. The weekday has the letter case of the language: "Thursday" in en-US, "Donnerstag" in de-DE, "jeudi" in fr-FR. The ru-RU dialogs have no preposition before the day, so ru-RU gives it with the weekday: "в четверг".
 
+## Clock times
+
+`chronologia.spoken` writes each time that the skill says. On the 12-hour clock, 12:00 and 00:00 are "noon" and "midnight", or "twelve" with its part of the day in a language that has no such word. Polish says the part of the day at each hour.
+
 ## On a screen
 
 `chronologia.written` writes each date and clock time that a GUI shows. The clock is the 12-hour or 24-hour clock of the session.
