@@ -82,6 +82,11 @@ class WeatherDialog:
         """The clock time in the language and the time format of the session."""
         return spoken_time(moment, self.lang, self.config.use_24hour)
 
+    def _spoken_sun_time(self, moment) -> str:
+        """The clock time for the sunrise and sunset dialogs, which put a word
+        before it that fits a number only."""
+        return spoken_time(moment, self.lang, self.config.use_24hour, clock_only=True)
+
     def _add_location(self):
         """Add location information to the dialog."""
         if self.intent_data.location is None:
@@ -171,7 +176,7 @@ class CurrentDialog(WeatherDialog):
             self.name += "_sunrise_future"
         else:
             self.name += "_sunrise_past"
-        self.data = dict(time=self._spoken_time(self.weather.sunrise))
+        self.data = dict(time=self._spoken_sun_time(self.weather.sunrise))
         self._add_location()
 
     def build_sunset_dialog(self):
@@ -184,7 +189,7 @@ class CurrentDialog(WeatherDialog):
             self.name += "_sunset_future"
         else:
             self.name += "_sunset_past"
-        self.data = dict(time=self._spoken_time(self.weather.sunset))
+        self.data = dict(time=self._spoken_sun_time(self.weather.sunset))
         self._add_location()
 
     def build_wind_dialog(self):
@@ -349,14 +354,14 @@ class DailyDialog(WeatherDialog):
     def build_sunrise_dialog(self):
         """Build the components necessary to speak the sunrise time."""
         self.name += "_sunrise"
-        self.data = dict(time=self._spoken_time(self.weather.sunrise))
+        self.data = dict(time=self._spoken_sun_time(self.weather.sunrise))
         self.data.update(day=get_speakable_day_of_week(self.weather.date_time, self.lang))
         self._add_location()
 
     def build_sunset_dialog(self):
         """Build the components necessary to speak the sunset time."""
         self.name += "_sunset"
-        self.data = dict(time=self._spoken_time(self.weather.sunset))
+        self.data = dict(time=self._spoken_sun_time(self.weather.sunset))
         self.data.update(day=get_speakable_day_of_week(self.weather.date_time, self.lang))
         self._add_location()
 
