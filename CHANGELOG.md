@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.23a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.23a1) (2026-12-29)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.22a1...1.5.23a1)
+
+**Merged pull requests:**
+
+- fix: the forecast for a clock time with a length is for the clock time [\#427](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/427) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.22a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.22a1) (2026-12-29)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.21a1...1.5.22a1)
@@ -365,10 +373,6 @@
 ## [1.4.9a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.4.9a1) (2026-09-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.4.8a1...1.4.9a1)
-
-**Merged pull requests:**
-
-- fix\(sv-FI,fi-FI\): split the mixed sv-FI tree into Swedish and Finnish locales [\#280](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/280) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.4.8a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.4.8a1) (2026-09-23)
 
