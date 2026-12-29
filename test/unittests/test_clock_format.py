@@ -12,17 +12,17 @@ from ovos_skill_weather.weather_helpers.dialog import CurrentDialog, DailyDialog
 MOMENT = datetime.datetime(2026, 3, 4, 18, 40)
 
 
-def _spoken(builder, build, time_format):
-    config = WeatherConfig({"lang": "pt-PT", "time_format": time_format,
+def _spoken(builder, build, time_format, lang="pt-PT", moment=MOMENT):
+    config = WeatherConfig({"lang": lang, "time_format": time_format,
                             "system_unit": "metric"})
     intent_data = SimpleNamespace(location=None, config=config)
     weather = SimpleNamespace(
-        date_time=MOMENT, sunrise=MOMENT, sunset=MOMENT, temperature=15,
+        date_time=moment, sunrise=moment, sunset=moment, temperature=15,
         wind_speed=3, wind_direction="north",
         determine_wind_strength=lambda unit: "light",
         condition=SimpleNamespace(description="overcast", category="clouds"))
     dialog = builder(intent_data, weather)
-    with patch.object(dialog_module, "now_local", return_value=MOMENT):
+    with patch.object(dialog_module, "now_local", return_value=moment):
         getattr(dialog, build)(*([True] if "condition" in build else []))
     return dialog.data["time"]
 
@@ -46,3 +46,23 @@ def test_the_24_hour_format_speaks_the_24_hour_clock(builder, build):
 @pytest.mark.parametrize("builder, build", CASES)
 def test_the_12_hour_format_keeps_the_12_hour_clock(builder, build):
     assert _spoken(builder, build, "half") == "sete menos vinte"
+
+
+NOON = datetime.datetime(2026, 3, 4, 12)
+
+
+@pytest.mark.parametrize("builder, build", CASES)
+@pytest.mark.parametrize("lang, sun, hourly", [
+    # "klo {time}", "{time}-kor", "klockan {time}", "{time}'da" and "в {time}
+    # часов" take a number
+    ("fi-FI", "kaksitoista", "keskipäivä"),
+    ("hu-HU", "tizenkét óra", "dél"),
+    ("sv-SE", "tolv", "tolv på eftermiddagen"),
+    ("tr-TR", "on iki", "öğle"),
+    ("ru-RU", "двенадцать", "полдень"),
+    ("en-US", "twelve o'clock", "noon"),
+    ("pl-PL", "dwunasta w południe", "dwunasta w południe"),
+])
+def test_the_sun_dialogs_keep_the_number_at_noon(builder, build, lang, sun, hourly):
+    expected = hourly if builder is HourlyDialog else sun
+    assert _spoken(builder, build, "half", lang, NOON) == expected
