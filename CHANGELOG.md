@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.21a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.21a1) (2026-12-29)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.20a1...1.5.21a1)
+
+**Merged pull requests:**
+
+- fix: noon and midnight have words of their own [\#422](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/422) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.20a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.20a1) (2026-12-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.19a1...1.5.20a1)
@@ -365,10 +373,6 @@
 ## [1.4.7a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.4.7a1) (2026-09-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.4.6a1...1.4.7a1)
-
-**Merged pull requests:**
-
-- fix\(locale\): restore {day} in the ca-ES and oc-FR moderate-wind line [\#276](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/276) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.4.6a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.4.6a1) (2026-09-23)
 
@@ -752,15 +756,15 @@
 
 ## [0.1.8](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/0.1.8) (2024-11-19)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/0.1.8a2...0.1.8)
-
-## [0.1.8a2](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/0.1.8a2) (2024-11-19)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/0.1.8a3...0.1.8a2)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/0.1.8a3...0.1.8)
 
 ## [0.1.8a3](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/0.1.8a3) (2024-11-19)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/0.1.8a1...0.1.8a3)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/0.1.8a2...0.1.8a3)
+
+## [0.1.8a2](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/0.1.8a2) (2024-11-19)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/0.1.8a1...0.1.8a2)
 
 ## [0.1.8a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/0.1.8a1) (2024-11-19)
 
