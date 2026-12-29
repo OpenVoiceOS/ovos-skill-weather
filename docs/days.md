@@ -29,6 +29,8 @@ A daily answer has a `{day}` slot. With the clock at Wednesday 4 March 2026, the
 
 `chronologia.written` writes each date and clock time that a GUI shows. The clock is the 12-hour or 24-hour clock of the session.
 
+`chronologia.spoken` writes each time that the skill says. On the 12-hour clock, 12:00 and 00:00 are "noon" and "midnight", or "twelve" with its part of the day in a language that has no such word. Polish says the part of the day at each hour.
+
 - The multi-day screen shows the abbreviated weekday: "Thu", de-DE "Do".
 - The hourly screen shows the hour: "6 PM" or "18:00", cs-CZ "6 odp.".
 - The other screens show the abbreviated date in the order of the session: "Wed, Mar 4" or "Wed, 4 Mar". A language with one order only keeps it. oc-FR has no written date with names, so it shows the ISO date.
