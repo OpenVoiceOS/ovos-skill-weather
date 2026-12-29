@@ -14,12 +14,14 @@
 """Utility functions for the weather skill."""
 from datetime import datetime, timedelta, tzinfo
 from itertools import islice
-from typing import List
+from typing import List, Optional
+from zoneinfo import ZoneInfo
 
 import pytz
-from ovos_date_parser import nice_date, extract_datetime
+from chronologia import extract_timespan, moment
+from chronologia.spoken import spoken_date
 from ovos_utils.geolocation import get_geolocation as _get_geo
-from ovos_utils.time import now_local, to_local
+from ovos_utils.time import now_local
 
 
 class LocationNotFoundError(ValueError):
@@ -28,27 +30,29 @@ class LocationNotFoundError(ValueError):
 
 
 def convert_to_local_datetime(isodate: str, timezone: str) -> datetime:
-    """Convert a timestamp to a datetime object in the requested timezone.
-
-    This function assumes it is passed a timestamp in the UTC timezone.  It
-    then adjusts the datetime to match the specified timezone.
+    """Read a time of the weather report as a time in the report's timezone.
 
     Args:
-        isodate: seconds since epoch
+        isodate: the local time in ISO 8601 format, with no offset
         timezone: the timezone of the weather report
 
     Returns:
-        A datetime in the user timezone
+        A datetime in the timezone of the weather report
     """
-    naive_datetime = datetime.fromisoformat(isodate)
-    tz_datetime = naive_datetime.astimezone(pytz.timezone(timezone))
-    return to_local(tz_datetime)
+    return pytz.timezone(timezone).localize(datetime.fromisoformat(isodate))
 
 
 def get_utterance_datetime(
         utterance: str, timezone: str = None, language: str = None
-) -> datetime:
+) -> Optional[datetime]:
     """Get a datetime representation of a date or time concept in an utterance.
+
+    A time of a day or more ("tomorrow", "in 3 days", "this weekend") answers
+    the midnight of its first day that is not over, which asks for a daily
+    forecast. A part of the day ("tonight", "friday evening") answers its
+    middle, and a shorter time ("at 9 pm") its start, which ask for an hourly
+    forecast. A shorter time that holds the present moment ("this evening"
+    said in the evening) answers None, which asks for the current weather.
 
     Args:
         utterance: the words spoken by the user
@@ -56,18 +60,25 @@ def get_utterance_datetime(
         language: the language configured on the device
 
     Returns:
-        The date and time represented in the utterance in the specified timezone.
+        The date and time represented in the utterance in the specified
+        timezone, or None when the utterance names no time or a time that
+        holds the present moment.
     """
-    utterance_datetime = None
-    if timezone is None:
-        anchor_date = None
-    else:
-        intent_timezone = get_tz_info(timezone)
-        anchor_date = datetime.now(intent_timezone)
-    extract = extract_datetime(utterance, anchorDate=anchor_date, lang=language)
-    if extract is not None:
-        utterance_datetime, _ = extract
-    return utterance_datetime
+    anchor = now_local() if timezone is None else datetime.now(ZoneInfo(timezone))
+    found = extract_timespan(utterance, language, anchor)
+    if found is None or None in (found.span.start_datetime, found.span.end_datetime):
+        return None
+    # chronologia answers in the anchor's wall clock without a zone
+    start, end, when = (time.replace(tzinfo=anchor.tzinfo) for time in
+                        (found.span.start_datetime, found.span.end_datetime,
+                         moment(found.span, anchor)))
+    if found.span.width >= timedelta(days=1):
+        return max(start, anchor).replace(hour=0, minute=0, second=0, microsecond=0) \
+            if anchor < end else start
+    if when != start:
+        # a part of the day; its answer is the anchor once its middle has passed
+        return None if when == anchor else when
+    return None if start < anchor < end else start
 
 
 def get_tz_info(timezone: str) -> tzinfo:
@@ -139,24 +150,18 @@ def get_speakable_day_of_week(date_to_speak: datetime, lang: str):
     """Convert the time of the a daily weather forecast to a speakable day of week.
 
     Args:
-        date_to_speak: The date/time for the forecast being reported.
+        date_to_speak: The date/time for the forecast being reported, in the
+            timezone of its place. "today" is the day it is there.
 
     Returns:
-        The day of the week in the device's configured language
+        "today" or "yesterday" as a relative word, else the day of the week.
     """
-    now = now_local()
-    tomorrow = now.date() + timedelta(days=1)
-
-    # A little hack to prevent nice_date() from returning "tomorrow"
-    if date_to_speak.date() == tomorrow:
-        now_arg = now - timedelta(days=1)
-    else:
-        now_arg = now
-
-    speakable_date = nice_date(date_to_speak, now=now_arg, lang=lang)
-    day_of_week = speakable_date.split(",")[0]
-
-    return day_of_week
+    now = now_local(date_to_speak.tzinfo)
+    if (now.date() - date_to_speak.date()).days in (0, 1):
+        return spoken_date(lang, day=date_to_speak.day, month=date_to_speak.month,
+                           year=date_to_speak.year, now=now.date())
+    # the Russian dialogs have no preposition before the day: "в пятницу"
+    return spoken_date(lang, weekday=date_to_speak.weekday(), at=lang.startswith("ru"))
 
 
 def chunk_list(it: list, size: int) -> List[tuple]:

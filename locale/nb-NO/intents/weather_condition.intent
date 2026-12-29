@@ -1,0 +1,157 @@
+er det grått ute
+er det grått ute i {location}
+er det trist vær
+er det trist vær i {location}
+ser været mørkt og trist ut
+ser været mørkt og trist ut i {location}
+ser himmelen grå ut
+ser himmelen grå ut i {location}
+skinner sola
+skinner sola i {location}
+skinner sola (i dag|i morgen|i kveld|i natt|senere)
+skinner sola (i dag|i morgen|i kveld|i natt|senere) i {location}
+skinner sola på (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)
+skinner sola på (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) i {location}
+blir det sol i dag
+blir det sol i dag i {location}
+blir det sol i morgen
+blir det sol i morgen i {location}
+er det sol
+er det sol i {location}
+er det sol i dag
+er det sol i dag i {location}
+er himmelen klar
+er himmelen klar i {location}
+er himmelen klar i dag
+er himmelen klar i dag i {location}
+er det skyfritt
+er det skyfritt i {location}
+kan jeg regne med klar himmel
+kan jeg regne med klar himmel i {location}
+kan jeg regne med sol
+kan jeg regne med sol i {location}
+er det overskyet
+er det overskyet i {location}
+er det overskyet i dag
+er det overskyet i dag i {location}
+blir det overskyet
+blir det overskyet i {location}
+blir det overskyet i morgen
+blir det overskyet i morgen i {location}
+er det skyer
+er det skyer i {location}
+blir det skyer i dag
+blir det skyer i dag i {location}
+er det tåke
+er det tåke i {location}
+er det tåke i dag
+er det tåke i dag i {location}
+blir det tåke i kveld
+blir det tåke i kveld i {location}
+blir det tåke i morgen
+blir det tåke i morgen i {location}
+er det tåkevarsel
+er det tåkevarsel i {location}
+vil tåka påvirke kjøringen min
+vil tåka påvirke kjøringen min i {location}
+er sikten dårlig på grunn av tåke
+er sikten dårlig på grunn av tåke i {location}
+er det ventet tett tåke i natt
+er det ventet tett tåke i natt i {location}
+er det meldt tåke
+er det meldt tåke i {location}
+regner det
+regner det i {location}
+regner det i dag
+regner det i dag i {location}
+blir det regn
+blir det regn i {location}
+blir det regn i dag
+blir det regn i dag i {location}
+blir det regn i morgen
+blir det regn i morgen i {location}
+kommer det til å regne
+kommer det til å regne i {location}
+kommer det til å regne i dag
+kommer det til å regne i dag i {location}
+kommer det til å regne i morgen
+kommer det til å regne i morgen i {location}
+er det meldt regn
+er det meldt regn i {location}
+er det regn i værmeldingen
+er det regn i værmeldingen i {location}
+blir det regnvær
+blir det regnvær i {location}
+er det fare for regn
+er det fare for regn i {location}
+er det sjanse for regn i dag
+er det sjanse for regn i dag i {location}
+trenger jeg paraply
+trenger jeg paraply i {location}
+trenger jeg paraply i dag
+trenger jeg paraply i dag i {location}
+bør jeg ta med paraply
+bør jeg ta med paraply i {location}
+bør jeg ta med regnjakke
+bør jeg ta med regnjakke i {location}
+trenger jeg regnjakke i morgen
+trenger jeg regnjakke i morgen i {location}
+bør jeg ta på meg gummistøvler
+bør jeg ta på meg gummistøvler i {location}
+må jeg forberede meg på regn
+må jeg forberede meg på regn i {location}
+blir det byger
+blir det byger i {location}
+blir det byger i dag
+blir det byger i dag i {location}
+blir det nedbør
+blir det nedbør i {location}
+blir det nedbør i dag
+blir det nedbør i dag i {location}
+kommer det til å regne kraftig
+kommer det til å regne kraftig i {location}
+snør det
+snør det i {location}
+snør det i dag
+snør det i dag i {location}
+blir det snø
+blir det snø i {location}
+blir det snø i dag
+blir det snø i dag i {location}
+blir det snø i natt
+blir det snø i natt i {location}
+kommer det til å snø
+kommer det til å snø i {location}
+er det meldt snø
+er det meldt snø i {location}
+er det snø i værmeldingen
+er det snø i værmeldingen i {location}
+hvor mye snø er det ventet
+hvor mye snø er det ventet i {location}
+blir veiene glatte
+blir veiene glatte i {location}
+må jeg forberede meg på snø
+må jeg forberede meg på snø i {location}
+er det tordenvær
+er det tordenvær i {location}
+er det tordenvær i dag
+er det tordenvær i dag i {location}
+blir det tordenvær
+blir det tordenvær i {location}
+blir det storm
+blir det storm i {location}
+er det meldt storm
+er det meldt storm i {location}
+er det stormvarsel
+er det stormvarsel i {location}
+er det farevarsel for uvær
+er det farevarsel for uvær i {location}
+er det torden og lyn
+er det torden og lyn i {location}
+må jeg forberede meg på storm
+må jeg forberede meg på storm i {location}
+bør jeg holde meg inne på grunn av uvær
+bør jeg holde meg inne på grunn av uvær i {location}
+blir det (overskyet|klart|tåke) (i dag|i morgen|i kveld|i natt|senere)
+er himmelen grå
+er været grått og trist

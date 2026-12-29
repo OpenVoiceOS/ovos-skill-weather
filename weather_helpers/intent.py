@@ -59,6 +59,24 @@ class WeatherIntent:
         return self.config.longitude
 
     @property
+    def forecast_config(self) -> WeatherConfig:
+        """The configuration for the forecast request.
+
+        It has the units of the session, and the coordinates and the timezone
+        of the place in the question. ``config`` keeps the place of the device,
+        because an answer names the country only when it is another one.
+        """
+        if self.location is None:
+            return self.config
+        location = {
+            **self.config.core_config["location"],
+            "coordinate": {"latitude": self.latitude, "longitude": self.longitude},
+            "timezone": {"code": self.geolocation["timezone"]},
+        }
+        return WeatherConfig({**self.config.core_config, "location": location},
+                             self.config.settings)
+
+    @property
     def display_location(self):
         if self.geolocation:
             location = [self.geolocation["city"]]

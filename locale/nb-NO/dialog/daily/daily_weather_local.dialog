@@ -1,0 +1,5 @@
+Det er ventet {condition}, med en makstemperatur på {high_temperature} og en minimumstemperatur på {low_temperature} {day}
+Værmeldingen for {day} er {condition}, med opptil {high_temperature} og ned mot {low_temperature}
+{day} blir det opptil {high_temperature} og ned mot {low_temperature}, med {condition}
+{day} blir det {condition}, med opptil {high_temperature} og ned mot {low_temperature}
+{day} er det meldt {condition}, med en makstemperatur på {high_temperature} og en minimumstemperatur på {low_temperature}

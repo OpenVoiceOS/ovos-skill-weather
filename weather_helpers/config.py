@@ -24,6 +24,9 @@ MILES_PER_HOUR = "miles per hour"
 INCH = "inch"
 MILLIMETER = "millimeter"
 
+# the unit system of each value that the units setting offers
+SETTING_SYSTEMS = {CELSIUS: METRIC, FAHRENHEIT: IMPERIAL}
+
 
 class WeatherConfig:
     """Build an object representing the configuration values for the weather skill."""
@@ -68,12 +71,18 @@ class WeatherConfig:
         return self.core_config["location"]["city"]["state"]["name"]
 
     @property
+    def use_24hour(self) -> bool:
+        """Whether the session reads the time on the 24-hour clock."""
+        return self.core_config.get("time_format") == "full"
+
+    @property
     def scale(self) -> str:
         skill_setting = self.settings.get("units", "default")
         core_setting = self.core_config["system_unit"]
 
         system = skill_setting if skill_setting != "default" \
             else core_setting
+        system = SETTING_SYSTEMS.get(system, system)
 
         if system not in (METRIC, IMPERIAL):
             return METRIC

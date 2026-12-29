@@ -1,0 +1,114 @@
+hvordan er været
+hvordan er været i {location}
+hvordan er været nå
+hvordan er været nå i {location}
+hva er været
+hva er været i {location}
+hvordan er været i dag
+hvordan er været i dag i {location}
+hvordan blir været
+hvordan blir været i {location}
+hvordan blir været (i dag|i morgen|i kveld|i natt|senere)
+hvordan blir været (i dag|i morgen|i kveld|i natt|senere) i {location}
+hvordan blir været (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)
+hvordan blir været (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) i {location}
+hvordan blir været (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) (morgen|ettermiddag|kveld)
+hvordan blir været (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) (morgen|ettermiddag|kveld) i {location}
+hvordan blir været i helgen
+hvordan blir været i helgen i {location}
+hvordan blir været denne uka
+hvordan blir været denne uka i {location}
+hvordan blir været de neste dagene
+hvordan blir været de neste dagene i {location}
+hvordan blir været de neste (2|3|4|5|6|7) dagene
+hvordan blir været de neste (2|3|4|5|6|7) dagene i {location}
+hva sier værmeldingen
+hva sier værmeldingen i {location}
+hva sier værmeldingen for (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)
+hva sier værmeldingen for (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) i {location}
+hva sier værmeldingen for i morgen
+hva sier værmeldingen for i morgen i {location}
+hva sier værmeldingen for helgen
+hva sier værmeldingen for helgen i {location}
+gi meg værmeldingen
+gi meg værmeldingen i {location}
+gi meg værmeldingen for i morgen
+gi meg værmeldingen for i morgen i {location}
+fortell meg om været
+fortell meg om været i {location}
+fortell meg værmeldingen
+fortell meg værmeldingen i {location}
+kan du fortelle meg om været
+kan du fortelle meg om været i {location}
+kan du fortelle meg været akkurat nå
+kan du fortelle meg været akkurat nå i {location}
+hva skjer med været
+hva skjer med været i {location}
+hvordan ser været ut
+hvordan ser været ut i {location}
+hvordan ser været ut (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)
+hvordan ser været ut (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) i {location}
+hvordan er det ute
+hvordan er det ute i {location}
+værmelding for (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)
+værmelding for (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) i {location}
+værmelding for (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) klokka (1|2|3|4|5|6|7|8|9|10|11|12)
+værmelding for (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) klokka (1|2|3|4|5|6|7|8|9|10|11|12) i {location}
+værmelding for i morgen klokka (1|2|3|4|5|6|7|8|9|10|11|12)
+værmelding for i morgen klokka (1|2|3|4|5|6|7|8|9|10|11|12) i {location}
+værmelding for helgen
+værmelding for helgen i {location}
+ukesvarsel for været
+ukesvarsel for været i {location}
+vis meg værmeldingen for uka
+vis meg værmeldingen for uka i {location}
+vis meg sjudagersvarselet
+vis meg sjudagersvarselet i {location}
+værmelding time for time for i morgen
+værmelding time for time for i morgen i {location}
+værmelding time for time for (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)
+værmelding time for time for (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) i {location}
+er det noen farevarsler
+er det noen farevarsler i {location}
+er det farevarsel for i morgen
+er det farevarsel for i morgen i {location}
+er det farevarsel for (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)
+er det farevarsel for (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) i {location}
+er det noen varsler i helgen
+er det noen varsler i helgen i {location}
+blir det fint i helgen
+blir det fint i helgen i {location}
+blir det (fint|sol|pent vær) i helgen
+blir det (fint|sol|pent vær) i helgen i {location}
+blir det fint lørdag og søndag
+blir det fint lørdag og søndag i {location}
+kommer det til å (regne|snø|storme) (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)
+kommer det til å (regne|snø|storme) (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) i {location}
+kommer det til å (regne|snø) i helgen
+kommer det til å (regne|snø) i helgen i {location}
+bør jeg planlegge noe ute i helgen
+bør jeg planlegge noe ute i helgen i {location}
+hva kan jeg vente meg i morgen
+hva kan jeg vente meg i morgen i {location}
+hva kan jeg vente meg (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)
+hva kan jeg vente meg (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag) i {location}
+været i helgen
+været i helgen i {location}
+været denne uka
+været denne uka i {location}
+er det fint vær ute
+er det fint vær ute i {location}
+er det fint vær å gå ut i
+er det fint vær å gå ut i i {location}
+aktuelt vær
+aktuelt vær i {location}
+nåværende værforhold
+nåværende værforhold i {location}
+siste værmelding
+siste værmelding i {location}
+været i {unit}
+været i {unit} i {location}
+Været i {location}
+Værmelding for {location}
+Hva er værmeldingen for {location}?
+Hvordan blir været i {location}?

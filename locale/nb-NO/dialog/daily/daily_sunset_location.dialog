@@ -1,0 +1,3 @@
+i {location} er solnedgangen klokka {time} {day}
+sola går ned klokka {time} {day} i {location}
+{day} går sola ned klokka {time} i {location}

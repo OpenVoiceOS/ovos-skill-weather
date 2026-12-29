@@ -1,0 +1,3 @@
+Det blåser kraftig i dag, {speed} {speed_unit} fra {direction}
+Akkurat nå blåser vinden fra {direction} med {speed} {speed_unit}, det er kanskje lurt å holde seg inne i dag
+Vinden er veldig kraftig fra {direction} i dag, {speed} {speed_unit}
