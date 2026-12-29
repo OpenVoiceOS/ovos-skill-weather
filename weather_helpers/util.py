@@ -18,7 +18,7 @@ from typing import List, Optional
 from zoneinfo import ZoneInfo
 
 import pytz
-from chronologia import DAY_PARTS, extract_timespan
+from chronologia import extract_timespan, moment
 from chronologia.spoken import spoken_date
 from ovos_utils.geolocation import get_geolocation as _get_geo
 from ovos_utils.time import now_local
@@ -69,29 +69,16 @@ def get_utterance_datetime(
     if found is None or None in (found.span.start_datetime, found.span.end_datetime):
         return None
     # chronologia answers in the anchor's wall clock without a zone
-    start, end = (moment.replace(tzinfo=anchor.tzinfo) for moment in
-                  (found.span.start_datetime, found.span.end_datetime))
+    start, end, when = (time.replace(tzinfo=anchor.tzinfo) for time in
+                        (found.span.start_datetime, found.span.end_datetime,
+                         moment(found.span, anchor)))
     if found.span.width >= timedelta(days=1):
         return max(start, anchor).replace(hour=0, minute=0, second=0, microsecond=0) \
             if anchor < end else start
-    if _is_part_of_day(start, end, language):
-        # a night is the night of the day it opens on, so the band is cut at
-        # midnight before its middle is taken
-        end = min(end, start.replace(hour=0, minute=0, second=0, microsecond=0)
-                  + timedelta(days=1))
-        start = start + (end - start) / 2
+    if when != start:
+        # a part of the day; its answer is the anchor once its middle has passed
+        return None if when == anchor else when
     return None if start < anchor < end else start
-
-
-def _is_part_of_day(start: datetime, end: datetime, language: str) -> bool:
-    """Whether the span is exactly one of the language's parts of the day.
-
-    A language with no bands of its own reads chronologia's default bands.
-    """
-    code = language.split("-")[0]
-    bands = {(part.start, part.end) for part in DAY_PARTS.values() if part.lang == code} \
-        or {(part.start, part.end) for part in DAY_PARTS.values() if part.lang is None}
-    return (start.time(), end.time()) in bands
 
 
 def get_tz_info(timezone: str) -> tzinfo:

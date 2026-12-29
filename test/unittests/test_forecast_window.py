@@ -38,6 +38,10 @@ def frozen_now(monkeypatch):
     # midnight before its middle is taken
     ("en-US", "will it be cold tonight", datetime.datetime(2017, 6, 27, 22, 30)),
     ("en-US", "what is the temperature friday morning", datetime.datetime(2017, 6, 30, 9)),
+    # a clock time with a length is the clock time, also when its hours are the
+    # hours of a part of the day
+    ("en-US", "will it rain tomorrow at 6 pm for 3 hours", datetime.datetime(2017, 6, 28, 18)),
+    ("de-DE", "regnet es morgen um 10 Uhr für zwei Stunden", datetime.datetime(2017, 6, 28, 10)),
     # a counted number of days keeps no clock, so it is a daily forecast
     ("en-US", "what will the weather be in 3 days", datetime.datetime(2017, 6, 30)),
 ])
@@ -66,6 +70,22 @@ def test_a_question_with_no_place_is_read_in_the_device_zone(frozen_now, lang, u
 def test_now_is_the_current_weather(frozen_now, utterance):
     # no time to look ahead to: the skill reports the weather as it is
     assert util.get_utterance_datetime(utterance, "Europe/Lisbon", "en-US") is None
+
+
+@pytest.mark.parametrize("hour, utterance, expected", [
+    # "this evening" is 18:00 to 21:00 and "tonight" 21:00 to midnight
+    (19, "will it rain this evening", datetime.datetime(2017, 6, 27, 19, 30)),
+    (20, "will it rain this evening", None),
+    (22, "will it rain tonight", datetime.datetime(2017, 6, 27, 22, 30)),
+    (23, "will it rain tonight", None),
+    # the last night is over at 01:00, although its band ends at 06:00
+    (1, "did it rain last night", datetime.datetime(2017, 6, 26, 22, 30)),
+])
+def test_a_part_of_the_day_that_has_begun(monkeypatch, hour, utterance, expected):
+    now = NOW.replace(hour=hour, minute=0)
+    monkeypatch.setattr(util, "now_local", lambda tz=None: now)
+    when = util.get_utterance_datetime(utterance, None, "en-US")
+    assert when == (expected and expected.replace(tzinfo=LISBON))
 
 
 @pytest.fixture(scope="module")
