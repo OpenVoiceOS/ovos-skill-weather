@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.22a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.22a1) (2026-12-29)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.21a1...1.5.22a1)
+
+**Merged pull requests:**
+
+- fix: the sunrise and sunset sentences keep the number at noon and midnight [\#425](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/425) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.21a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.5.21a1) (2026-12-29)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.5.20a1...1.5.21a1)
@@ -365,10 +373,6 @@
 ## [1.4.8a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.4.8a1) (2026-09-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-weather/compare/1.4.7a1...1.4.8a1)
-
-**Merged pull requests:**
-
-- fix\(locale\): split bare-pipe lines into one value per line [\#278](https://github.com/OpenVoiceOS/ovos-skill-weather/pull/278) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.4.7a1](https://github.com/OpenVoiceOS/ovos-skill-weather/tree/1.4.7a1) (2026-09-23)
 
