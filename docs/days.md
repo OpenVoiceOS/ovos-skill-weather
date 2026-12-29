@@ -27,7 +27,7 @@ A daily answer has a `{day}` slot. With the clock at Wednesday 4 March 2026, the
 
 ## Clock times
 
-`chronologia.spoken` writes each time that the skill says. On the 12-hour clock, 12:00 and 00:00 are "noon" and "midnight", or "twelve" with its part of the day in a language that has no such word. Polish says the part of the day at each hour.
+`chronologia.spoken` writes each time that the skill says. On the 12-hour clock, 12:00 and 00:00 are "noon" and "midnight", or "twelve" with its part of the day, as the language writes it ("zwölf Uhr mittags"). The sunrise and sunset dialogs keep "twelve o'clock", because their words before the time fit a number only: fi-FI "klo {time}", hu-HU "{time}-kor". Polish says the part of the day at each hour.
 
 ## On a screen
 
