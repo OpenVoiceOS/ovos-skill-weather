@@ -87,8 +87,6 @@ ROWS = {
 
 # (lang, case) -> the open issue and the defect.
 KNOWN_DEFECTS = {
-    ("es-CO", "sunrise"): "issue #410: the skill does not ask chronologia for the "
-                          "article of the hour ('siete y cinco')",
     ("da-DK", "sunrise_tomorrow"): "issue #333: da-DK 'i morgen' fills the location slot and the "
                                    "geolocation lookup fails; the answer names 'torsdag'",
 }

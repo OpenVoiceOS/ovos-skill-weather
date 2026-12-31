@@ -34,3 +34,13 @@ def test_the_turkish_sunrise_names_the_time():
 def test_a_past_sunset_is_not_a_sunrise(lang, place):
     lines = _lines(lang, f"current/current_sunset_past_{place}")
     assert lines and not [line for line in lines if SUNRISE_WORD[lang] in line]
+
+
+@pytest.mark.parametrize("lang", ["es-ES", "es-CO"])
+@pytest.mark.parametrize("event", ["sunrise", "sunset"])
+@pytest.mark.parametrize("place", ["local", "location"])
+def test_spanish_sun_dialogs_leave_the_article_to_the_time(lang, event, place):
+    for name in (f"daily/daily_{event}_{place}", f"current/current_{event}_future_{place}",
+                 f"current/current_{event}_past_{place}"):
+        lines = _lines(lang, name)
+        assert lines and all("a {time}" in line for line in lines), lines
