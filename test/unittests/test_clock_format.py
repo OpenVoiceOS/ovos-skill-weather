@@ -66,3 +66,17 @@ NOON = datetime.datetime(2026, 3, 4, 12)
 def test_the_sun_dialogs_keep_the_number_at_noon(builder, build, lang, sun, hourly):
     expected = hourly if builder is HourlyDialog else sun
     assert _spoken(builder, build, "half", lang, NOON) == expected
+
+
+@pytest.mark.parametrize("lang, time_format, hour, minute, expected", [
+    ("es-ES", "half", 13, 0, "la una en punto"),
+    ("es-CO", "half", 13, 20, "la una y veinte"),
+    ("es-CO", "half", 7, 5, "las siete y cinco"),
+    ("es-ES", "half", 18, 40, "las siete menos veinte"),
+    ("es-CO", "half", 18, 40, "veinte para las siete"),
+    ("es-ES", "full", 1, 0, "la una"),
+    ("es-CO", "full", 13, 0, "las trece horas"),
+])
+def test_spanish_sun_times_include_the_article(lang, time_format, hour, minute, expected):
+    moment = MOMENT.replace(hour=hour, minute=minute)
+    assert _spoken(DailyDialog, "build_sunrise_dialog", time_format, lang, moment) == expected

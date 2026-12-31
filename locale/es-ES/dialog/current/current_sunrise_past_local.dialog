@@ -1,2 +1,2 @@
-hoy ha salido el sol a las {time}
-la salida del sol fue a las {time} hoy
+hoy ha salido el sol a {time}
+la salida del sol fue a {time} hoy
