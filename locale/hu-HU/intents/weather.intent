@@ -12,7 +12,7 @@ Milyen lesz az idő (hétfőn|kedden|szerdán|csütörtökön|pénteken|szombato
 Milyen lesz az idő (ma este|ma éjjel|holnap reggel) [{location} városban]
 Milyen az előrejelzés (ma estére|holnap reggelre) [{location} városban]
 Fog esni ma éjjel [{location} városban]
-Milyen az időjárás {unit} szerint
+Milyen az időjárás (celsius|fahrenheit) szerint
 Milyen a holnapi előrejelzés [{location} városban]
 Mutasd meg az időjárás-előrejelzést [{location} városban]
 Milyen az időjárás {location} városban

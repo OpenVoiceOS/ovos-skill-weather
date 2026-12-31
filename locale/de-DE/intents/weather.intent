@@ -232,8 +232,8 @@ Sag mir das Wetter in {location}
 Gib mir die Wettervorhersage für {location}
 Wetter in {location}
 Wettervorhersage für {location}
-wie ist das Wetter in {unit}
-wie ist das Wetter in {unit} in {location}
+wie ist das Wetter in (Celsius|Fahrenheit)
+wie ist das Wetter in (Celsius|Fahrenheit) in {location}
 wie wird das Wetter (morgen|am Wochenende|diese Woche) [in {location}]
 was sagt die Wettervorhersage [für {location}]
 gib mir den Wetterbericht [für {location}]

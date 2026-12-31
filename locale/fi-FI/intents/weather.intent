@@ -13,7 +13,7 @@ millainen sää on (maanantaina|tiistaina|keskiviikkona|torstaina|perjantaina|la
 millainen sää on (tänä iltana|tänä yönä|huomenna aamulla) [{location}]
 mikä on ennuste (tänä iltana|huomenna aamulla) [{location}]
 sataako tänä yönä [{location}]
-millainen sää on {unit}
+millainen sää on (celsius|fahrenheit)
 mikä on huomisen ennuste [{location}]
 näytä minulle sääennuste [{location}]
 millainen sää on {location}

@@ -433,8 +433,8 @@ Dime el tiempo en {location}
 Dame el pronóstico del tiempo en {location}
 Tiempo en {location}
 Pronóstico del tiempo en {location}
-qué tiempo hace en {unit}
-cuál es el clima en {unit} en {location}
+qué tiempo hace en (celsius|fahrenheit)
+cuál es el clima en (celsius|fahrenheit) en {location}
 qué tiempo va a hacer (mañana|este fin de semana|esta semana) [en {location}]
 dame el pronóstico del tiempo [para {location}]
 cómo está el clima [en {location}]

@@ -240,8 +240,8 @@ Me diga o tempo em {location}
 Me dê a previsão do tempo para {location}
 Tempo em {location}
 Previsão do tempo para {location}
-como está o tempo em {unit}
-qual é o clima em {unit} em {location}
+como está o tempo em (celsius|Fahrenheit)
+qual é o clima em (celsius|Fahrenheit) em {location}
 como (está|tá) o tempo (agora|hoje|lá fora)
 como vai ser o tempo (amanhã|no fim de semana|nesta semana) [em {location}]
 qual é a previsão do tempo [para {location}]

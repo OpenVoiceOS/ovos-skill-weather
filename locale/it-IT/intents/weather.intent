@@ -11,7 +11,7 @@ Che tempo farà (lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica) 
 Che tempo farà (stasera|stanotte|domani mattina) [a {location}]
 Che previsioni ci sono per (stasera|domani mattina) [a {location}]
 Pioverà stanotte [a {location}]
-Che tempo fa in {unit}
+Che tempo fa in (centigradi|fahrenheit)
 Che previsioni ci sono per domani [a {location}]
 Mostrami le previsioni del tempo [a {location}]
 Che tempo fa a {location}

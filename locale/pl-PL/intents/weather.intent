@@ -12,7 +12,7 @@ Jaka będzie pogoda w (poniedziałek|wtorek|środę|czwartek|piątek|sobotę|nie
 Jaka będzie pogoda (dziś wieczorem|dziś w nocy|jutro rano) [w {location}]
 Jaka jest prognoza na (dziś wieczór|jutro rano) [w {location}]
 Czy będzie padać w nocy [w {location}]
-Jaka jest pogoda w {unit}
+Jaka jest pogoda w (celsjusz|fahrenheit)
 Jaka jest jutrzejsza prognoza [w {location}]
 Pokaż mi prognozę pogody [w {location}]
 Jaka jest pogoda w {location}

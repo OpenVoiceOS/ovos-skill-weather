@@ -77,3 +77,5 @@ is it (chilly|warm) outside [in {location}]
 do I need to dress warmly [today|tomorrow]
 is it (hot|cold|chilly|freezing) out [in {location}]
 will I need a (jacket|coat|sweater) [today|tonight|tomorrow]
+(what is|what's) the (temperature|temp) in {location} (today|tomorrow|on (monday|tuesday|wednesday|thursday|friday|saturday|sunday))
+what is the temperature in {location} [today|tomorrow] in (celsius|fahrenheit)

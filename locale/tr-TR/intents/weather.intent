@@ -12,7 +12,7 @@ Bugün dışarısı nasıl görünüyor [{location} için]
 (Bu akşam|Bu gece|Yarın sabah) hava nasıl olacak [{location} için]
 (Bu akşam|Yarın sabah) için hava durumu nasıl [{location} için]
 Gece yağmur yağacak mı [{location} için]
-{unit} cinsinden hava nasıl
+(santigrat|fahrenheit) cinsinden hava nasıl
 Yarının hava durumu nasıl [{location} için]
 Bana hava durumunu göster [{location} için]
 {location} için hava nasıl

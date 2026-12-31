@@ -106,8 +106,8 @@ nåværende værforhold
 nåværende værforhold i {location}
 siste værmelding
 siste værmelding i {location}
-været i {unit}
-været i {unit} i {location}
+været i (celsius|fahrenheit)
+været i (celsius|fahrenheit) i {location}
 Været i {location}
 Værmelding for {location}
 Hva er værmeldingen for {location}?
